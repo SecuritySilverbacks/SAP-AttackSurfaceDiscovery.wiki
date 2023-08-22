@@ -10,7 +10,7 @@ The SAP Internet Research project aims to help organizations and security profes
 - Aligning the results of the research to a single organization to demonstrate SAP technology risk
 - Allow contribution to the SAP Internet Research project
 
-# WIIFM (What's In It For Me)
+# What's In It For Me?
 
 Below is a list of how you can benefit from the different research areas of the project:
 
@@ -27,3 +27,5 @@ Below is a list of how you can benefit from the different research areas of the 
 - Monitoring services within your organization's IP block that might get published due to misconfiguration
 
 # How to contribute
+As the world is always changing and new services get deployed on the Internet every day, we welcome any contribution you want to add.
+We welcome [pull requests](https://github.com/NO-MONKEY/SAP-Internet-Research/pulls) and [issues](https://github.com/NO-MONKEY/SAP-Internet-Research/issues) on GitHub.
