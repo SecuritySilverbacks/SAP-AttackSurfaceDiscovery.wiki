@@ -22,8 +22,13 @@ After installing the appropriate tools, we start by detecting SAP services that 
 
 Use NMAP-ERPSCAN service probes to find open SAP services for your organization. (External and internal testing is recommended)
 ```bash
-$ git clone git://github.com/gelim/nmap-erpscan
+git clone git://github.com/gelim/nmap-erpscan
 cd nmap-erpscan
-$ nmap -n --open --datadir . -sV -p $(./sap_ports.py) $TARGET
-#Changing the data directory (--datadir) helps to better identify SAP services as they are not added to the default data directory of NMAP
+nmap -n --open --datadir . -sV -p $(./sap_ports.py) $TARGET
+# Changing the data directory (--datadir) helps to better identify SAP services as they are not added to the default data directory of NMAP
+```
+
+To make use of the workflows and templates of nuclei, also clone the SAP Internet Research repository as this includes the necessary files within the `nuclei-templates` folder.
+```bash
+git clone https://github.com/NO-MONKEY/SAP-Internet-Research
 ```
