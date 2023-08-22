@@ -1,0 +1,29 @@
+# Welcome to the wiki of **SAP Internet Research**
+The SAP Internet Research project aims to help organizations and security professionals identify and discover open SAP services facing the internet. This allows individuals to further test these services for any potential threat that might affect SAP applications in their organizations.  
+
+*__Make sure you have the appropriate permissions to actively scan and test applications. Without doing so, you might face legal implications__*
+
+## Motivation
+
+- Allow security professionals to be able to identify and discover SAP internet-facing applications being used by their organization
+- Be able to demonstrate to organizations the risk that can exist from SAP applications facing the internet
+- Aligning the results of the research to a single organization to demonstrate SAP technology risk
+- Allow contribution to the SAP Internet Research project
+
+## WIIFM (What's In It For Me)
+
+Below is a list of how you can benefit from the different research areas of the project:
+
+- Using different port scanners to discover your organization's open SAP services that are published to the internet, below are the services included in the project:
+- SAPRouter
+- SAP Gateway
+- SAP Internet Graphic Server
+- SAP Message Server Internal Port
+- SAP RFC
+- HANA Database
+
+- Conducting further analysis of the discovered services
+- Aligning discovery with the Core Business Application Security (CBAS) – Security Aptitude Assessment.
+- Monitoring services within your organization's IP block that might get published due to misconfiguration
+
+## How to contribute
