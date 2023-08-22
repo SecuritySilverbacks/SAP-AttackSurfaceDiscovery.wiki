@@ -3,14 +3,14 @@ The SAP Internet Research project aims to help organizations and security profes
 
 *__Make sure you have the appropriate permissions to actively scan and test applications. Without doing so, you might face legal implications__*
 
-## Motivation
+# Motivation
 
 - Allow security professionals to be able to identify and discover SAP internet-facing applications being used by their organization
 - Be able to demonstrate to organizations the risk that can exist from SAP applications facing the internet
 - Aligning the results of the research to a single organization to demonstrate SAP technology risk
 - Allow contribution to the SAP Internet Research project
 
-## WIIFM (What's In It For Me)
+# WIIFM (What's In It For Me)
 
 Below is a list of how you can benefit from the different research areas of the project:
 
@@ -26,4 +26,4 @@ Below is a list of how you can benefit from the different research areas of the 
 - Aligning discovery with the Core Business Application Security (CBAS) – Security Aptitude Assessment.
 - Monitoring services within your organization's IP block that might get published due to misconfiguration
 
-## How to contribute
+# How to contribute
