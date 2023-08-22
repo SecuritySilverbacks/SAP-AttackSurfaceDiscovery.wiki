@@ -16,7 +16,7 @@ We have conducted our tests using __Ubuntu 20.04__ and __Windows OS__, were nece
 |Go | `sudo apt install golang-go` | Used by tools like nuclei and others |
 |nuclei |`go install -v github.com/projectdiscovery/nuclei/v2/cmd/nuclei@latest`| Open Source Security scanner which can be easily customized and extended. |
 
-# Initial steps
+# Preparing the Environment
 
 After installing the appropriate tools, we start by detecting SAP services that can present a risk to your organization if misused or misconfigured.
 
