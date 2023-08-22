@@ -15,12 +15,12 @@ The SAP Internet Research project aims to help organizations and security profes
 Below is a list of how you can benefit from the different research areas of the project:
 
 - Using different port scanners to discover your organization's open SAP services that are published to the internet, below are the services included in the project:
-- SAPRouter
-- SAP Gateway
-- SAP Internet Graphic Server
-- SAP Message Server Internal Port
-- SAP RFC
-- HANA Database
+> - SAPRouter
+> - SAP Gateway
+> - SAP Internet Graphic Server
+> - SAP Message Server Internal Port
+> - SAP RFC
+> - HANA Database
 
 - Conducting further analysis of the discovered services
 - Aligning discovery with the Core Business Application Security (CBAS) – Security Aptitude Assessment.
