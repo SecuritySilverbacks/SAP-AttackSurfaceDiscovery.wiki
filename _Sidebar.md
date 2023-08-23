@@ -1,1 +1,17 @@
 - **[Home](home)**
+    - **[Motivation](home#motivation)**
+    - **[What's In It For Me?](home#whats-in-it-for-me)**
+    - **[How to contribute](home#how-to-contribute)**
+- **[Getting Started](Getting-Started)**
+    - **[Tools & Environment](Getting-Started#tools--environment-used)**
+    - **[Preparation](Getting-Started#preparing-the-environment)**
+- **[Independent SAP Services](Independent-SAP-Services)**
+    - **[SAPRouter](Independent-SAP-Services#saprouter)**
+    - **[SAP Cloud Connector](Independent-SAP-Services#sap-cloud-connector)**
+- **[SAP NetWeaver Services](SAP-NetWeaver-Services)**
+    - **[SAP RFC Gateway](SAP-NetWeaver-Services#sap-rfc-gateway)**
+    - **[SAP Internet Graphics Server](SAP-NetWeaver-Services#sap-internet-graphic-server-igs)**
+    - **[SAP Message Server](SAP-NetWeaver-Services#sap-message-server)**
+    - **[SAP Internet Communication Manager](SAP-NetWeaver-Services#sap-internet-communication-manager-icm)**
+- **[SAP Databases](SAP-Databases)**
+    - **[SAP HANA](SAP-Databases#sap-hana)**
