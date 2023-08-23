@@ -40,4 +40,4 @@ python inforequest_saprouter_WIN.py <filename_with_ip_addresses>
 ```
 
 # SAP Cloud Connector
-WIP/TBD
+--Work in progress--
