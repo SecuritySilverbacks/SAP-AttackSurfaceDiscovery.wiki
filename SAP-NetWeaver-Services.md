@@ -46,5 +46,7 @@ nmap -sV -R -p 3900 -Pn <target>
 ```
 
 ## External Port
+--Work in progress--
 
 # SAP Internet Communication Manager (ICM)
+--Work in progress--
