@@ -12,39 +12,33 @@ This Section includes information and details about independent SAP Services lik
 - `port:3299 product:"SAProuter"`
 
 ### Nmap
+> Replace the `<Target Address(es)/Domain Name>` with the IP addresses e.g. discovered via Shodan
 ```bash
-# Replace the `<Target Address(es)/Domain Name>` with the IP addresses e.g. discovered via Shodan
-
 nmap -sSVC -n -Pn -p3299 <Target Address(es)/Domain Name>
 ```
 
 ### Nuclei
 - Only service discovery
+> Replace the <Target Address/Domain Name> with the IP addresses. Alternative, specify a list of Domains/IP Addresses using option -l
 ```bash
-# Replace the <Target Address/Domain Name> with the IP addresses.
-# Alternative, specify a list of Domains/IP Addresses using option -l
-
 nuclei -t nuclei-templates/saprouter/sap-router.yaml -u <Target Address/Domain Name>
 ```
 ![Nuclei example of SAPRouter discovery](https://github.com/NO-MONKEY/SAP-AttackSurfaceDiscovery/assets/68017536/d7e65f7a-50f3-4927-b8ae-f2069feae74a)
 - Check for *SAPROUTTAB Connection Table* leak
+> Replace the <Target Address/Domain Name> with the IP addresses. Alternative, specify a list of Domains/IP Addresses using option -l
 ```bash
-# Replace the <Target Address/Domain Name> with the IP addresses.
-# Alternative, specify a list of Domains/IP Addresses using option -l
-  
 nuclei -t nuclei-templates/saprouter/sap-router-info-leak.yaml -u <Target Address/Domain Name>
 ```
 ![Nuclei example of SAPRouter Connection table dump](https://github.com/NO-MONKEY/SAP-AttackSurfaceDiscovery/assets/68017536/bf93da1c-7173-4be4-945b-7d181aef95d3)
 - Use Nuclei workflow to combine above scans for bulk scanning
+> Replace the <Target Address/Domain Name> with the IP addresses. Alternative, specify a list of Domains/IP Addresses using option -l
 ```bash
-# Replace the <Target Address/Domain Name> with the IP addresses.
-# Alternative, specify a list of Domains/IP Addresses using option -l
-  
 nuclei -w nuclei-templates/workflow-saprouter.yaml -u <Target Address/Domain Name>
 ```
 
 # Background
 In order to manually test if the service on the given port is an SAPRouter, the following command can help:
+> Replace the <Target Address/Domain Name> with the IP addresses.
 ```bash
 ncat <Target Address/Domain Name> 3299
 ```
@@ -59,8 +53,9 @@ In order to further test the SAPRouter and determine whether access is allowed o
 
 In order to determine whether access is allowed or not, use the below command.
 
+> Replace the <Target Address/Domain Name> with the IP addresses.
 ```bash
-saprouter -L -H <target>
+saprouter -L -H <Target Address/Domain Name>
 ```
 Example if **Access is denied**:
 
