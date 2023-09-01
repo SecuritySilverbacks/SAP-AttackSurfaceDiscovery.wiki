@@ -1,8 +1,7 @@
 # Welcome to the wiki of **SAP Internet Research**
 The SAP Internet Research project aims to help organizations and security professionals identify and discover open SAP services facing the internet. This allows individuals to further test these services for any potential threat that might affect SAP applications in their organizations.  
 
-> [!WARNING]
-> Make sure you have the appropriate permissions to actively scan and test applications. Without doing so, you might face legal implications
+*__Make sure you have the appropriate permissions to actively scan and test applications. Without doing so, you might face legal implications__*
 
 # Motivation
 
