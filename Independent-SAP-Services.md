@@ -74,4 +74,48 @@ The above reply shows the SAProuter connection list, this information can be ver
 - `auxiliary/scanner/sap/sap_router_portscanner`
 
 # SAP Cloud Connector
---Work in progress--
+
+The [SAP Cloud Connector](https://help.sap.com/docs/connectivity/sap-btp-connectivity-cf/cloud-connector) is a component of the SAP Business Technology Platform (BTP) that enables secure connectivity between on-premises systems and various cloud services and applications within the SAP BTP ecosystem. It plays a crucial role in integrating and extending on-premises business processes with cloud-based solutions and services while ensuring data security and compliance. This includes to allow to access sensitive information from within SAP BTP which are stored within the e.g. on-prem SAP System.
+Due to the sensitivity and criticality of the information, it is important to protect the SAP Cloud Connector in particular from unauthorized access.
+
+### Use Network Ports
+- `8443/tcp` (HTTPs)
+
+## Discovery
+### Shodan queries
+- `title:"Login" port:8443 product:"Apache Tomcat/Coyote JSP engine" http.component:"OpenUI5"`
+- `title:"Login" port:8443 product:"Apache Tomcat/Coyote JSP engine" http.favicon.hash:-425273705`
+
+### Nmap
+> Replace the `<Target Address(es)/Domain Name>` with the IP addresses e.g. discovered via Shodan
+```bash
+nmap -sSVC -n -Pn -p8443 <Target Address(es)/Domain Name>
+```
+![Screenshot from 2023-09-13 08-39-48](https://github.com/NO-MONKEY/SAP-AttackSurfaceDiscovery/assets/68017536/805342f0-6b15-4d79-a0ca-6448dddf063f)
+
+### Nuclei
+- Only service discovery
+> Replace the <Target Address/Domain Name> with the IP addresses. Alternative, specify a list of Domains/IP Addresses using option -l
+> There is no need to specify the Port but it is required to provide an URL as input e.g. https://<IP/Hostname>
+```bash
+nuclei -t nuclei-templates/sap_cloud_connector/sap-cloud-connector-detection.yaml -u <Target URL>
+```
+![Screenshot from 2023-09-13 08-59-50](https://github.com/NO-MONKEY/SAP-AttackSurfaceDiscovery/assets/68017536/71c3ee18-c8ea-4905-b8e9-defd79f2c839)
+
+- Check for use of the default Credentials (`Administrator` / `manage`)
+> Replace the <Target Address/Domain Name> with the IP addresses. Alternative, specify a list of Domains/IP Addresses using option -l
+> It is required to provide an URL including the port as input e.g. https://<IP/Hostname>:8443
+```bash
+nuclei -t nuclei-templates/sap_cloud_connector/sap-cc-default-credentials.yaml -u <Target URL with Port>
+```
+![Screenshot from 2023-09-13 09-05-26](https://github.com/NO-MONKEY/SAP-AttackSurfaceDiscovery/assets/68017536/416ff216-cdc2-4312-a98d-f90769d96096)
+- Use Nuclei workflow to combine above scans for bulk scanning
+> Replace the <Target Address/Domain Name> with the IP addresses. Alternative, specify a list of Domains/IP Addresses using option -l
+> It is required to provide an URL including the port as input e.g. https://<IP/Hostname>:8443
+```bash
+nuclei -w nuclei-templates/workflow-sap_cc.yaml -u <Target URL>
+```
+
+## Additional Information & Tools
+- [Cloud Connector, explained in simple terms](https://blogs.sap.com/2022/02/03/cloud-connector-explained-in-simple-terms/)
+- [Cloud Connector Security Guide](https://help.sap.com/docs/connectivity/sap-btp-connectivity-cf/cloud-connector-security)
