@@ -36,7 +36,7 @@ nuclei -t nuclei-templates/saprouter/sap-router-info-leak.yaml -u <Target Addres
 nuclei -w nuclei-templates/workflow-saprouter.yaml -u <Target Address/Domain Name>
 ```
 
-# Background
+## Background
 In order to manually test if the service on the given port is an SAPRouter, the following command can help:
 > Replace the <Target Address/Domain Name> with the IP addresses.
 ```bash

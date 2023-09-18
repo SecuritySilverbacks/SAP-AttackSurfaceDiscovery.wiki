@@ -52,11 +52,31 @@ nmap -sV -R -p 3900 -Pn <target>
 --Work in progress--
 
 # SAP Start Service
+The SAP start service is a key element of SAP systems as of SAP Systems. The process is called `sapstartsrv.exe` on Windows, and `sapstartsrv` on UNIX/Linux platforms. There is a separate `sapstartsrv` process for each instance, which is responsible for starting,
+stopping, and monitoring the instance. Other Products & Solutions like the SAP Host Agent or the SAP HANA Database Server has their own SAP Start Service.
+By default, critical functions are protected before they can be used (like Restart an Instance) but not all services are protected by default. This allows to retrieve critical information and details about the Instances.
+The SAP Start Service is used by SAP MC and SAP MMC.
 
 ### Used Network Ports
+
+> xx = Instance Number of the correlating SAP Instance Number
 - `5xx13/tcp` (HTTP)
 - `5xx14/tcp` (HTTPs)
-> xx = Instance Number of the correlating SAP Instance Number
 
+## Discovery
+### Shodan queries
 
+--Work in progress--
+
+### Nmap
+
+--Work in progress--
+
+### Nuclei
+--Work in progress--
+
+## Background
+--Work in progress--
+
+## Additional Information & Tools
 --Work in progress--
