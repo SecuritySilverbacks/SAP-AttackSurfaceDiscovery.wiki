@@ -1,6 +1,6 @@
 # Tools & Environment used
 
-We have conducted our tests using __Ubuntu 20.04__ and __Windows OS__, were necessary, but the tools installation can be done on any Linux distribution, or Windows OS (installation steps on Windows are not mentioned)
+We have conducted our tests using __Ubuntu 22.04__ and __Windows OS__, were necessary, but the tools installation can be done on any Linux distribution, macOS or Windows OS (installation steps on Windows & macOS are not mentioned)
 
 
 |Tool Name| Installation| Additional Notes|
@@ -17,6 +17,7 @@ We have conducted our tests using __Ubuntu 20.04__ and __Windows OS__, were nece
 |nuclei |`go install -v github.com/projectdiscovery/nuclei/v2/cmd/nuclei@latest`| Open Source Security scanner which can be easily customized and extended. |
 
 # Preparing the Environment
+## Setup NMAP ERPscan probes
 
 After installing the appropriate tools, we start by detecting SAP services that can present a risk to your organization if misused or misconfigured.
 
@@ -33,3 +34,16 @@ To make use of the workflows and templates of nuclei, also clone the SAP Interne
 ```bash
 git clone https://github.com/NO-MONKEY/SAP-Internet-Research
 ```
+
+## Install Nuclei
+
+Nuclei is based on the `go` programming language. As of this, go version 1.20 is required to allow Nuclei to work properly.
+After installing go language, install Nuclei using the following command:
+
+```bash
+go install -v github.com/projectdiscovery/nuclei/v2/cmd/nuclei@latest
+```
+
+To use Homebrew (macOS) or Docker, follow the [installation guide](https://github.com/projectdiscovery/nuclei#install-nuclei)
+
+For a detailed guide on how to use Nuclei, the [Documentation](https://docs.nuclei.sh/getting-started/overview) provides detailed insights
