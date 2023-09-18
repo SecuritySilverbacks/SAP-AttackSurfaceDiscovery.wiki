@@ -13,6 +13,6 @@
     - **[SAP Internet Graphics Server](SAP-NetWeaver-Services#sap-internet-graphic-server-igs)**
     - **[SAP Message Server](SAP-NetWeaver-Services#sap-message-server)**
     - **[SAP Internet Communication Manager](SAP-NetWeaver-Services#sap-internet-communication-manager-icm)**
-    - **[SAP Start Service](SAP-NetWeaver-Services#sap-start-service)
+    - **[SAP Start Service](SAP-NetWeaver-Services#sap-start-service)**
 - **[SAP Databases](SAP-Databases)**
     - **[SAP HANA](SAP-Databases#sap-hana)**
