@@ -50,3 +50,13 @@ nmap -sV -R -p 3900 -Pn <target>
 
 # SAP Internet Communication Manager (ICM)
 --Work in progress--
+
+# SAP Start Service
+
+### Used Network Ports
+- `5xx13/tcp` (HTTP)
+- `5xx14/tcp` (HTTPs)
+> xx = Instance Number of the correlating SAP Instance Number
+
+
+--Work in progress--

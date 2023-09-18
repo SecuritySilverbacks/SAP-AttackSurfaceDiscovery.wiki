@@ -3,7 +3,7 @@ This Section includes information and details about independent SAP Services lik
 # SAPRouter
 [SAPRouter](https://support.sap.com/en/tools/connectivity-tools/saprouter.html) is a reverse proxy for the SAP proprietary RFC protocol. An insecurely configured SAProuter can allow an attacker to discover SAP installations behind the reverse proxy and force unencrypted communication. Unpatched versions are known to be vulnerable to denial of service attacks and compromise of configuration [CVE overview](https://cve.mitre.org/cgi-bin/cvekey.cgi?keyword=SAProuter).
 
-### Use Network Ports
+### Used Network Ports
 - `3299/tcp`
 
 ## Discovery
@@ -78,7 +78,7 @@ The above reply shows the SAProuter connection list, this information can be ver
 The [SAP Cloud Connector](https://help.sap.com/docs/connectivity/sap-btp-connectivity-cf/cloud-connector) is a component of the SAP Business Technology Platform (BTP) that enables secure connectivity between on-premises systems and various cloud services and applications within the SAP BTP ecosystem. It plays a crucial role in integrating and extending on-premises business processes with cloud-based solutions and services while ensuring data security and compliance. This includes to allow to access sensitive information from within SAP BTP which are stored within the e.g. on-prem SAP System.
 Due to the sensitivity and criticality of the information, it is important to protect the SAP Cloud Connector in particular from unauthorized access.
 
-### Use Network Ports
+### Used Network Ports
 - `8443/tcp` (HTTPs)
 
 ## Discovery
