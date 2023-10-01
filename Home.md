@@ -28,4 +28,4 @@ Below is a list of how you can benefit from the different research areas of the 
 
 # How to contribute
 As the world is always changing and new services get deployed on the Internet every day, we welcome any contribution you want to add.
-We welcome [pull requests](https://github.com/NO-MONKEY/SAP-Internet-Research/pulls) and [issues](https://github.com/NO-MONKEY/SAP-Internet-Research/issues) on GitHub.
+We welcome [pull requests](https://github.com/SecuritySilverbacks/SAP-AttackSurfaceDiscovery/pulls) and [issues](https://github.com/SecuritySilverbacks/SAP-AttackSurfaceDiscovery/issues) on GitHub.

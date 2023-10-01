@@ -23,13 +23,13 @@ nmap -sSVC -n -Pn -p3299 <Target Address(es)/Domain Name>
 ```bash
 nuclei -t nuclei-templates/saprouter/sap-router.yaml -u <Target Address/Domain Name>
 ```
-![Nuclei example of SAPRouter discovery](https://github.com/NO-MONKEY/SAP-AttackSurfaceDiscovery/assets/68017536/d7e65f7a-50f3-4927-b8ae-f2069feae74a)
+![Nuclei example of SAPRouter discovery](https://github.com/SecuritySilverbacks/SAP-AttackSurfaceDiscovery/assets/68017536/d7e65f7a-50f3-4927-b8ae-f2069feae74a)
 - Check for *SAPROUTTAB Connection Table* leak
 > Replace the <Target Address/Domain Name> with the IP addresses. Alternative, specify a list of Domains/IP Addresses using option -l
 ```bash
 nuclei -t nuclei-templates/saprouter/sap-router-info-leak.yaml -u <Target Address/Domain Name>
 ```
-![Nuclei example of SAPRouter Connection table dump](https://github.com/NO-MONKEY/SAP-AttackSurfaceDiscovery/assets/68017536/bf93da1c-7173-4be4-945b-7d181aef95d3)
+![Nuclei example of SAPRouter Connection table dump](https://github.com/SecuritySilverbacks/SAP-AttackSurfaceDiscovery/assets/68017536/bf93da1c-7173-4be4-945b-7d181aef95d3)
 - Use Nuclei workflow to combine above scans for bulk scanning
 > Replace the <Target Address/Domain Name> with the IP addresses. Alternative, specify a list of Domains/IP Addresses using option -l
 ```bash
@@ -47,7 +47,7 @@ This will result in returning some encoded data including strings like "NI (netw
 - SAPRouter Version
 - Hostname of the System running SAPRouter
 
-![ncat to connect to SAPRouter port](https://github.com/NO-MONKEY/SAP-AttackSurfaceDiscovery/assets/68017536/269c90d9-35b3-483c-b1a5-64273aba35ae)
+![ncat to connect to SAPRouter port](https://github.com/SecuritySilverbacks/SAP-AttackSurfaceDiscovery/assets/68017536/269c90d9-35b3-483c-b1a5-64273aba35ae)
 
 In order to further test the SAPRouter and determine whether access is allowed or denied, you will require to download the SAPRouter utilities from the SAP download manager using your S-USER. (The S-USER is given to organizations that have deployed or is currently implementing any SAP applications)
 
@@ -59,11 +59,11 @@ saprouter -L -H <Target Address/Domain Name>
 ```
 Example if **Access is denied**:
 
-![saprouter_access_denied](https://github.com/NO-MONKEY/SAP-AttackSurfaceDiscovery/assets/68017536/e887933b-86a1-4f2b-a670-f472ce811f4b)
+![saprouter_access_denied](https://github.com/SecuritySilverbacks/SAP-AttackSurfaceDiscovery/assets/68017536/e887933b-86a1-4f2b-a670-f472ce811f4b)
 
 Example if **Access is allowed**:
 
-![saprouter_insecure](https://github.com/NO-MONKEY/SAP-AttackSurfaceDiscovery/assets/68017536/0367033c-faa0-4269-9e46-45c78a20e425)
+![saprouter_insecure](https://github.com/SecuritySilverbacks/SAP-AttackSurfaceDiscovery/assets/68017536/0367033c-faa0-4269-9e46-45c78a20e425)
 
 The above reply shows the SAProuter connection list, this information can be very critical as it may allow routing from the internet to the internal local network, this information is usually available in and can be retrieved from the SAPROUTTAB file.
 
@@ -91,7 +91,7 @@ Due to the sensitivity and criticality of the information, it is important to pr
 ```bash
 nmap -sSVC -n -Pn -p8443 <Target Address(es)/Domain Name>
 ```
-![Screenshot from 2023-09-13 08-39-48](https://github.com/NO-MONKEY/SAP-AttackSurfaceDiscovery/assets/68017536/805342f0-6b15-4d79-a0ca-6448dddf063f)
+![Screenshot from 2023-09-13 08-39-48](https://github.com/SecuritySilverbacks/SAP-AttackSurfaceDiscovery/assets/68017536/805342f0-6b15-4d79-a0ca-6448dddf063f)
 
 ### Nuclei
 - Only service discovery
@@ -100,7 +100,7 @@ nmap -sSVC -n -Pn -p8443 <Target Address(es)/Domain Name>
 ```bash
 nuclei -t nuclei-templates/sap_cloud_connector/sap-cloud-connector-detection.yaml -u <Target URL>
 ```
-![Screenshot from 2023-09-13 08-59-50](https://github.com/NO-MONKEY/SAP-AttackSurfaceDiscovery/assets/68017536/71c3ee18-c8ea-4905-b8e9-defd79f2c839)
+![Screenshot from 2023-09-13 08-59-50](https://github.com/SecuritySilverbacks/SAP-AttackSurfaceDiscovery/assets/68017536/71c3ee18-c8ea-4905-b8e9-defd79f2c839)
 
 - Check for use of the default Credentials (`Administrator` / `manage`)
 > Replace the <Target Address/Domain Name> with the IP addresses. Alternative, specify a list of Domains/IP Addresses using option -l
@@ -108,7 +108,7 @@ nuclei -t nuclei-templates/sap_cloud_connector/sap-cloud-connector-detection.yam
 ```bash
 nuclei -t nuclei-templates/sap_cloud_connector/sap-cc-default-credentials.yaml -u <Target URL with Port>
 ```
-![Screenshot from 2023-09-13 09-05-26](https://github.com/NO-MONKEY/SAP-AttackSurfaceDiscovery/assets/68017536/416ff216-cdc2-4312-a98d-f90769d96096)
+![Screenshot from 2023-09-13 09-05-26](https://github.com/SecuritySilverbacks/SAP-AttackSurfaceDiscovery/assets/68017536/416ff216-cdc2-4312-a98d-f90769d96096)
 - Use Nuclei workflow to combine above scans for bulk scanning
 > Replace the <Target Address/Domain Name> with the IP addresses. Alternative, specify a list of Domains/IP Addresses using option -l
 > It is required to provide an URL including the port as input e.g. https://<IP/Hostname>:8443
