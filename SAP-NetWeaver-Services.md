@@ -69,8 +69,6 @@ The SAP Start Service is used by SAP MC and SAP MMC.
 --Work in progress--
 
 ### Nmap
-
-### Nmap
 > Replace the `<Target Address(es)/Domain Name>` with the IP addresses e.g. discovered via Shodan
 ```bash
 nmap -sSVC -n -Pn -p50013-59914 <Target Address(es)/Domain Name>
