@@ -93,7 +93,34 @@ nuclei -t nuclei-templates/sap_start_service/sap-start-service-detect.yaml -u <T
 
 
 ## Background
---Work in progress--
+SAP Start Service offers various web methods as SOAP web services to control the SAP instances. By default, some of the web methods are accessible without authentication. This allows anyone with access to the SAP Start Service ports to call these web methods. This can have a critical impact for the security of the systems.
+SAP note [1439348](https://me.sap.com/notes/1439348) describes, how web methods can be protected and the access can be adjusted to provide more security.
+
+To enumerate the unprotected web methods the `sapstartsrv-enumeration` tool can be used.
+The tool can be found here: https://github.com/randomstr1ng/sapstartsrv-enumeration
+
+Example to retrieve a list of unprotected methods:
+```bash
+$ python3 sapstartsrv-enum.py -t <Target Address> -p <Service Port> --methods
+```
+
+```
+[*] Target URL: http://192.168.77.6:50013/?wsdl
+[+] Unprotected WebMethods:
++------------+-----------------------------------------------------------------------------------------------------+
+|  Instance  |                                               Methods                                               |
++------------+-----------------------------------------------------------------------------------------------------+
+| vhcala4hci | GetSystemInstanceList,AccessCheck,GetInstanceProperties,GetProcessList,GetNetworkId,GetSecNetworkId |
+| vhcala4hci | GetSystemInstanceList,AccessCheck,GetInstanceProperties,GetProcessList,GetNetworkId,GetSecNetworkId |
++------------+-----------------------------------------------------------------------------------------------------+
+```
+
+For more details on e.g. how to install and use the tool, take a look on the [sapstartsrv-enumeration README](https://github.com/randomstr1ng/sapstartsrv-enumeration/blob/main/README.md).
 
 ## Additional Information & Tools
---Work in progress--
+- [sapstartsrv-enumeration tool](https://github.com/randomstr1ng/sapstartsrv-enumeration)
+- [SAP Support Wiki - Protected web methods of sapstartsrv](http://wiki.scn.sap.com/wiki/x/D4BFG)
+- [Securing the SAP Instance Agent / SAP Start Service](https://blogs.sap.com/2021/02/22/protecting-web-methods-offered-by-sap-instance-agent/)
+- **SAP Notes**:
+	- [1439348 - Extended security settings for sapstartsrv](https://me.sap.com/notes/1439348)
+	- [927637 - Web service authentication in sapstartsrv as of Release 7.00](https://me.sap.com/notes/927637)
