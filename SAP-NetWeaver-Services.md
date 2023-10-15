@@ -80,8 +80,7 @@ Using the [NMAP ERPscan probes](https://github.com/SecuritySilverbacks/SAP-Attac
 nmap -sSVC -n -Pn -p50013-59914 --datadir . <Target Address(es)/Domain Name>
 ```
 Example:
-
------ IMAGE HERE -----
+![NMAP ERPscan service identification](https://github.com/SecuritySilverbacks/SAP-AttackSurfaceDiscovery/assets/68017536/40a122bf-81ae-4442-9292-f18b308a1e70)
 
 ### Nuclei
 - Only service discovery
@@ -89,8 +88,7 @@ Example:
 ```bash
 nuclei -t nuclei-templates/sap_start_service/sap-start-service-detect.yaml -u <Target Address/Domain Name>
 ```
------ IMAGE HERE -----
-
+![Nuclei example of SAP Start Service discovery](https://github.com/SecuritySilverbacks/SAP-AttackSurfaceDiscovery/assets/68017536/d28d0986-ab46-405f-9bb8-9ccd4832b58c)
 
 ## Background
 SAP Start Service offers various web methods as SOAP web services to control the SAP instances. By default, some of the web methods are accessible without authentication. This allows anyone with access to the SAP Start Service ports to call these web methods. This can have a critical impact for the security of the systems.
