@@ -47,3 +47,18 @@ go install -v github.com/projectdiscovery/nuclei/v2/cmd/nuclei@latest
 To use Homebrew (macOS) or Docker, follow the [installation guide](https://github.com/projectdiscovery/nuclei#install-nuclei)
 
 For a detailed guide on how to use Nuclei, the [Documentation](https://docs.nuclei.sh/getting-started/overview) provides detailed insights
+
+### Nuclei Quick Start
+Nuclei is higly customizeable and allows to be configured through a hughe ammount of command line flags.
+In this section, some will be highlighted which are important for the use in combination with the provided templates.
+
+|Commandline Parameter | Description
+|:-------------------|:-------------|
+|`-t / -templates` | specify template / path to templates folder|
+|`-u / -target` | specify target url/host|
+|`-l / -list` | specify a list of target urls/hosts|
+|`-o / -output`|output file to write found issues/vulnerabilities|
+|`-v / -vv / ...`|verbose output; the more 'v', the more verbose|
+|`-w / -workflows`|provide a workflow instead of a template|
+|`-p / -proxy`|list of http/socks5 proxy to use|
+
