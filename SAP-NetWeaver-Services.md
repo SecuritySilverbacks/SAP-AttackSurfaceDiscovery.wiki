@@ -70,10 +70,27 @@ The SAP Start Service is used by SAP MC and SAP MMC.
 
 ### Nmap
 
---Work in progress--
+### Nmap
+> Replace the `<Target Address(es)/Domain Name>` with the IP addresses e.g. discovered via Shodan
+```bash
+nmap -sSVC -n -Pn -p50013-59914 <Target Address(es)/Domain Name>
+```
+Using the [NMAP ERPscan probes](https://github.com/SecuritySilverbacks/SAP-AttackSurfaceDiscovery/wiki/Getting-Started#setup-nmap-erpscan-probes) allows to be more accurate for the Service identification
+```bash
+nmap -sSVC -n -Pn -p50013-59914 --datadir . <Target Address(es)/Domain Name>
+```
+Example:
+
+----- IMAGE HERE -----
 
 ### Nuclei
---Work in progress--
+- Only service discovery
+> Replace the <Target Address/Domain Name> with the IP addresses. Alternative, specify a list of Domains/IP Addresses using option -l
+```bash
+nuclei -t nuclei-templates/sap_start_service/sap-start-service-detect.yaml -u <Target Address/Domain Name>
+```
+----- IMAGE HERE -----
+
 
 ## Background
 --Work in progress--
