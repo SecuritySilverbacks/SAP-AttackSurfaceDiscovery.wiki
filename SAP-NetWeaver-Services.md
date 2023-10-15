@@ -66,7 +66,7 @@ The SAP Start Service is used by SAP MC and SAP MMC.
 ## Discovery
 ### Shodan queries
 
---Work in progress--
+> At the time of writing the section, Shodan does not scan ports which are used by this service. Therfore, no information/queries are availible.
 
 ### Nmap
 > Replace the `<Target Address(es)/Domain Name>` with the IP addresses e.g. discovered via Shodan
