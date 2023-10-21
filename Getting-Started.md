@@ -62,3 +62,19 @@ In this section, some will be highlighted which are important for the use in com
 |`-w / -workflows`|provide a workflow instead of a template|
 |`-p / -proxy`|list of http/socks5 proxy to use|
 
+### Nuclei input schema
+The provided nuclei templates expect the following schema for targets:
+- `<IP address>:<Port>`
+- `<IP address>`
+- `<FQDN>:<Port>`
+- `<FQDN>`
+
+> There is no need to specify schemas like `http://` or `https://`. If necessary, the template includes the schema by default.
+
+Example of a list of targets`
+```
+example.com
+ex4mpl3.com:8443
+1.1.1.1
+2.2.2.2:8101
+```
