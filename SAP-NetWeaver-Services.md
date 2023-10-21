@@ -33,20 +33,47 @@ nmap -sV -R -p 40080 -Pn <target>
 ```
 
 # SAP Message Server
-## Internal Port
+
 SAP Message Server Internal Port provides cluster management services between the application servers of an SAP system cluster. When exposed to malicious actors it can be [misused](https://github.com/gelim/sap_ms) to bypass protection configurations of the SAP RFC Gateway to allow full system compromise even when the gateway is properly configured.
 
-|Port | Used Tools| Additional Notes|
-|:--------|:------------|:----------------|
-|3900 | NMAP, NMAP erpscan|
+### Used Network Ports
+> xx = Instance Number of the correlating SAP Instance Number
 
-If the initial scan has not identified any open ports for the SAP Message Server Internal, you can try to scan with the below command specifying the SAP Message Server Internal port if it is not the default one.
+- `36xx` (External communication)
+- `39xx` (Internal communication)
+- `81xx` (HTTP)
+- `444xx` (HTTPs)
+
+## Discovery
+### Shodan queries
+- `"SAP Message Server, release"`
+
+### Nmap
+> Replace the `<Target Address(es)/Domain Name>` with the IP addresses e.g. discovered via Shodan
+
+- Scan for Internal Message Server port
 ```bash
-nmap -sV -R -p 3900 -Pn <target>
+nmap -sV -R -p3900-3999 -Pn <Target Address(es)/Domain Name>
+```
+- Scan for External Message Server port
+```bash
+nmap -sV -R -p3600-3699 -Pn <Target Address(es)/Domain Name>
+```
+- Scan for HTTP/s Message Server ports
+```bash
+nmap -sV -R -p8100-8199,44400-44499 -Pn <Target Address(es)/Domain Name>
+```
+- Scan all potential ports using [NMAP ERPscan probes](https://github.com/SecuritySilverbacks/SAP-AttackSurfaceDiscovery/wiki/Getting-Started#setup-nmap-erpscan-probes) service probes
+```bash
+nmap -sSVC -n -Pn -p3900-3999,3600-3699,8100-8199,44400-44499 --datadir . <Target Address(es)/Domain Name>
 ```
 
-## External Port
---Work in progress--
+### Nuclei
+
+## Background
+
+## Additional Information & Tools
+
 
 # SAP Internet Communication Manager (ICM)
 --Work in progress--
@@ -120,3 +147,20 @@ For more details on e.g. how to install and use the tool, take a look on the [sa
 - **SAP Notes**:
 	- [1439348 - Extended security settings for sapstartsrv](https://me.sap.com/notes/1439348)
 	- [927637 - Web service authentication in sapstartsrv as of Release 7.00](https://me.sap.com/notes/927637)
+
+### Metasploit Framework Modules
+- `auxiliary/scanner/sap/sap_mgmt_con_getaccesspoints`
+- `auxiliary/scanner/sap/sap_mgmt_con_brute_login`
+- `auxiliary/scanner/sap/sap_mgmt_con_extractusers`
+- `auxiliary/scanner/sap/sap_mgmt_con_abaplog`
+- `auxiliary/scanner/sap/sap_mgmt_con_getlogfiles`
+- `auxiliary/scanner/sap/sap_mgmt_con_getprocessparameteress`
+- `auxiliary/scanner/sap/sap_mgmt_con_getprocesslist`
+- `auxiliary/scanner/sap/sap_mgmt_con_instanceproperties`
+- `auxiliary/scanner/sap/sap_mgmt_con_listconfigfiles`
+- `auxiliary/scanner/sap/sap_mgmt_con_listlogfiles`
+- `auxiliary/admin/sap/sap_mgmt_con_osexec`
+- `exploit/multi/sap/sap_mgmt_con_osexec_payload`
+- `auxiliary/scanner/sap/sap_mgmt_con_version`
+- `auxiliary/scanner/sap/sap_mgmt_con_getenv`
+- `auxiliary/scanner/sap/sap_mgmt_con_startprofile`
