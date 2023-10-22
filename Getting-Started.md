@@ -7,14 +7,12 @@ We have conducted our tests using __Ubuntu 22.04__ and __Windows OS__, were nece
 |:--------|:------------|:----------------|
 |NMAP     |`sudo apt install nmap` |Scan tool. Good for smaller subnets|
 |NMAP ERPSCAN|`git clone git://github.com/gelim/nmap-erpscan`|Improves nmap capabilities when detecting SAP Services|
-|ZMAP     |`sudo apt install zmap` |Scan tool. Was used for the full 0.0.0.0/8 range|
-|Masscan  |`sudo apt install masscan` |Scan tool. Used for large scale analysis|
-|IFSTAT   |`sudo apt install ifstat`|Tool used to check bandwidth|
 |SAPROUTER Utilities|SAP Download Manager|Need an S-User to download the utilities|
 |GIT   |`sudo apt install git`|Content tracker|
 |Python   |`sudo apt install python`|Can be used for automating detection mechanisms|
 |Go | `sudo apt install golang-go` | Used by tools like nuclei and others |
 |nuclei |`go install -v github.com/projectdiscovery/nuclei/v2/cmd/nuclei@latest`| Open Source Security scanner which can be easily customized and extended. |
+|Metasploit Framework |`curl https://raw.githubusercontent.com/rapid7/metasploit-omnibus/master/config/templates/metasploit-framework-wrappers/msfupdate.erb > msfinstall && chmod 755 msfinstall && ./msfinstall`| Metasploit is a framework which contains tools, exploits, scanners and capabitlies which are helpfull for security professions. More can be found on their [Gihub Repository](https://github.com/rapid7/metasploit-framework) |
 
 # Preparing the Environment
 ## Setup NMAP ERPscan probes
@@ -30,6 +28,7 @@ nmap -n --open --datadir . -sV -p $(./sap_ports.py) $TARGET
 # SAP services as they are not added to the default data directory of NMAP
 ```
 
+## Setup nuclei custom SAP templates
 To make use of the workflows and templates of nuclei, also clone the SAP Internet Research repository as this includes the necessary files within the `nuclei-templates` folder.
 ```bash
 git clone https://github.com/NO-MONKEY/SAP-Internet-Research
