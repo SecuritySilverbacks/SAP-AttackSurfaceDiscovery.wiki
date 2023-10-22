@@ -6,7 +6,6 @@ We have conducted our tests using __Ubuntu 22.04__ and __Windows OS__, were nece
 |Tool Name| Installation| Additional Notes|
 |:--------|:------------|:----------------|
 |NMAP     |`sudo apt install nmap` |Scan tool. Good for smaller subnets|
-|NMAP ERPSCAN|`git clone git://github.com/gelim/nmap-erpscan`|Improves nmap capabilities when detecting SAP Services|
 |SAPROUTER Utilities|SAP Download Manager|Need an S-User to download the utilities|
 |GIT   |`sudo apt install git`|Content tracker|
 |Python   |`sudo apt install python`|Can be used for automating detection mechanisms|
