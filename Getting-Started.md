@@ -69,6 +69,8 @@ The provided nuclei templates expect the following schema for targets:
 
 > There is no need to specify schemas like `http://` or `https://`. If necessary, the template includes the schema by default.
 
+> For a successfull service identification, it is required that the related port is specified togeter with the IP address/FQDN in the target list. To identify multiple services with a single list, the same IP Address/FQDN needs to be added for each IP/FQDN:Service pair.
+
 Example of a list of targets`
 ```
 example.com
