@@ -15,11 +15,12 @@ The project aims to help organizations and security professionals to identify an
 Below is a list of how you can benefit from the different research areas of the project:
 
 - Using different port scanners to discover your organization's open SAP services that are published to the internet, below are the services included in the project:
-> - SAPRouter
-> - SAP Gateway
+> - SAP Router
+> - SAP Cloud Connector
 > - SAP Internet Graphic Server
-> - SAP Message Server Internal Port
+> - SAP Message Server
 > - SAP RFC
+> - SAP Start Service
 > - HANA Database
 
 - Conducting further analysis of the discovered services
