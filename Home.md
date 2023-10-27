@@ -32,3 +32,5 @@ As the world is always changing and new services get deployed on the Internet ev
 We welcome [pull requests](https://github.com/SecuritySilverbacks/SAP-AttackSurfaceDiscovery/pulls) and [issues](https://github.com/SecuritySilverbacks/SAP-AttackSurfaceDiscovery/issues) on GitHub.
 
 To update the wiki page, use the following [template page](https://github.com/SecuritySilverbacks/SAP-AttackSurfaceDiscovery/wiki/Template-Page) to submit new service information
+
+In general, anyone interested in supporting, contributing or giving feedback join us in our [discord channel](https://discord.gg/8c9jwUQ).
