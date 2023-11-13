@@ -28,7 +28,7 @@ nmap -n --open --datadir . -sV -p $(./sap_ports.py) $TARGET
 ```
 
 ## Setup nuclei custom SAP templates
-To make use of the workflows and templates of nuclei, also clone the SAP Internet Research repository as this includes the necessary files within the `nuclei-templates` folder.
+To make use of the workflows and templates of nuclei, also clone the SAP Internet Research repository as this includes the necessary files within the `nuclei-sap-templates` folder.
 ```bash
 git clone https://github.com/NO-MONKEY/SAP-Internet-Research
 ```

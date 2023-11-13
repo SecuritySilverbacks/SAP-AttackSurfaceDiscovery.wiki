@@ -21,19 +21,19 @@ nmap -sSVC -n -Pn -p3299 <Target Address(es)/Domain Name>
 - Only service discovery
 > Replace the <Target Address/Domain Name> with the IP addresses. Alternative, specify a list of Domains/IP Addresses using option -l
 ```bash
-nuclei -t nuclei-templates/saprouter/sap-router.yaml -u <Target Address/Domain Name>
+nuclei -t nuclei-sap-templates/saprouter/sap-router.yaml -u <Target Address/Domain Name>
 ```
 ![Nuclei example of SAPRouter discovery](https://github.com/SecuritySilverbacks/SAP-AttackSurfaceDiscovery/assets/68017536/d7e65f7a-50f3-4927-b8ae-f2069feae74a)
 - Check for *SAPROUTTAB Connection Table* leak
 > Replace the <Target Address/Domain Name> with the IP addresses. Alternative, specify a list of Domains/IP Addresses using option -l
 ```bash
-nuclei -t nuclei-templates/saprouter/sap-router-info-leak.yaml -u <Target Address/Domain Name>
+nuclei -t nuclei-sap-templates/saprouter/sap-router-info-leak.yaml -u <Target Address/Domain Name>
 ```
 ![Nuclei example of SAPRouter Connection table dump](https://github.com/SecuritySilverbacks/SAP-AttackSurfaceDiscovery/assets/68017536/bf93da1c-7173-4be4-945b-7d181aef95d3)
 - Use Nuclei workflow to combine above scans for bulk scanning
 > Replace the <Target Address/Domain Name> with the IP addresses. Alternative, specify a list of Domains/IP Addresses using option -l
 ```bash
-nuclei -w nuclei-templates/workflow-saprouter.yaml -u <Target Address/Domain Name>
+nuclei -w nuclei-sap-templates/workflow-saprouter.yaml -u <Target Address/Domain Name>
 ```
 
 ## Background
@@ -98,7 +98,7 @@ nmap -sSVC -n -Pn -p8443 <Target Address(es)/Domain Name>
 > Replace the <Target Address/Domain Name> with the IP addresses. Alternative, specify a list of Domains/IP Addresses using option -l
 > There is no need to specify the Port but it is required to provide an URL as input e.g. https://<IP/Hostname>
 ```bash
-nuclei -t nuclei-templates/sap_cloud_connector/sap-cloud-connector-detection.yaml -u <Target URL>
+nuclei -t nuclei-sap-templates/sap_cloud_connector/sap-cloud-connector-detection.yaml -u <Target URL>
 ```
 ![Screenshot from 2023-09-13 08-59-50](https://github.com/SecuritySilverbacks/SAP-AttackSurfaceDiscovery/assets/68017536/71c3ee18-c8ea-4905-b8e9-defd79f2c839)
 
@@ -106,14 +106,14 @@ nuclei -t nuclei-templates/sap_cloud_connector/sap-cloud-connector-detection.yam
 > Replace the <Target Address/Domain Name> with the IP addresses. Alternative, specify a list of Domains/IP Addresses using option -l
 > It is required to provide an URL including the port as input e.g. https://<IP/Hostname>:8443
 ```bash
-nuclei -t nuclei-templates/sap_cloud_connector/sap-cc-default-credentials.yaml -u <Target URL with Port>
+nuclei -t nuclei-sap-templates/sap_cloud_connector/sap-cc-default-credentials.yaml -u <Target URL with Port>
 ```
 ![Screenshot from 2023-09-13 09-05-26](https://github.com/SecuritySilverbacks/SAP-AttackSurfaceDiscovery/assets/68017536/416ff216-cdc2-4312-a98d-f90769d96096)
 - Use Nuclei workflow to combine above scans for bulk scanning
 > Replace the <Target Address/Domain Name> with the IP addresses. Alternative, specify a list of Domains/IP Addresses using option -l
 > It is required to provide an URL including the port as input e.g. https://<IP/Hostname>:8443
 ```bash
-nuclei -w nuclei-templates/workflow-sap_cc.yaml -u <Target URL>
+nuclei -w nuclei-sap-templates/workflow-sap_cc.yaml -u <Target URL>
 ```
 
 ## Additional Information & Tools
