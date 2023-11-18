@@ -22,3 +22,5 @@ python3 nmap2nuclei-targets.py -i scanresult.xml -o target-list.txt
 ```
 
 > by using the flag `-v`, the target list will be also printed on the screen.
+
+- Example:
