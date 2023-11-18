@@ -111,7 +111,7 @@ Example:
 - Only service discovery
 > Replace the <Target Address/Domain Name> with the IP addresses. Alternative, specify a list of Domains/IP Addresses using option -l
 ```bash
-nuclei -t nuclei-templates/sap_start_service/sap-start-service-detect.yaml -u <Target Address/Domain Name>
+nuclei -t nuclei-sap-templates/sap_start_service/sap-start-service-detect.yaml -u <Target Address/Domain Name>
 ```
 ![Nuclei example of SAP Start Service discovery](https://github.com/SecuritySilverbacks/SAP-AttackSurfaceDiscovery/assets/68017536/d28d0986-ab46-405f-9bb8-9ccd4832b58c)
 
