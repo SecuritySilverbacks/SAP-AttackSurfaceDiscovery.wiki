@@ -5,7 +5,7 @@
 - **[Getting Started](Getting-Started)**
     - **[Tools & Environment](Getting-Started#tools--environment-used)**
     - **[Quickstart](Getting-Started#quickstart)**
-    - **[Manual Setup](Getting-Started#preparing-the-environment)**
+    - **[Manual Setup](Getting-Started#manual-setup)**
 - **[Independent SAP Services](Independent-SAP-Services)**
     - **[SAPRouter](Independent-SAP-Services#saprouter)**
     - **[SAP Cloud Connector](Independent-SAP-Services#sap-cloud-connector)**
