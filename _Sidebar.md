@@ -4,7 +4,8 @@
     - **[How to contribute](home#how-to-contribute)**
 - **[Getting Started](Getting-Started)**
     - **[Tools & Environment](Getting-Started#tools--environment-used)**
-    - **[Preparation](Getting-Started#preparing-the-environment)**
+    - **[Quickstart](Getting-Started#quickstart)**
+    - **[Manual Setup](Getting-Started#preparing-the-environment)**
 - **[Independent SAP Services](Independent-SAP-Services)**
     - **[SAPRouter](Independent-SAP-Services#saprouter)**
     - **[SAP Cloud Connector](Independent-SAP-Services#sap-cloud-connector)**

@@ -14,18 +14,44 @@ We have conducted our tests using __Ubuntu 22.04__ and __Windows OS__, were nece
 |Metasploit Framework |`curl https://raw.githubusercontent.com/rapid7/metasploit-omnibus/master/config/templates/metasploit-framework-wrappers/msfupdate.erb > msfinstall && chmod 755 msfinstall && ./msfinstall`| Metasploit is a framework which contains tools, exploits, scanners and capabitlies which are helpfull for security professions. More can be found on their [Gihub Repository](https://github.com/rapid7/metasploit-framework) |
 
 # Quickstart
-To provide an fast and easy way to setup all the tools, scripts and environments explained and described in this Project, a "ready to run" Conatiner images is provided. This includes all the tools and scripts already pre installed. In addtion can it be used as a sandbox environment which does not effect the underlaying operating system.
+To provide an fast and easy way to setup all the tools, scripts and environments explained and described in this Project, a "ready to run" Container images is provided. This includes all the tools and scripts already pre installed. In addtion can it be used as a sandbox environment which does not effect the underlaying operating system.
 
 This section will provide an overview on how the Container is structured and how to get started with the environment. 
 
 ## About the Container
+The Container uses Alpine Linux as a base Image. On top, tools like nmap, nuclei, etc are already installed. In addtion, the necessary nuclei templates from this repository, additional tools are also included.
 
+- Folder structure
+    - `/tools`: include all scripts, nuclei templates and additional tools
+    - `/work`: is used for storing output form tools like nmap, etc. This can be also shared with the host to have a persitent information storage.
 
 ## Reqirements
+A container runtime like Docker needs to be installed. Use the following official Guides on how to install Docker at the Operating System of your choice.
+
+More details can be found in the [Docker Docs](https://docs.docker.com/engine/install/)
+
+> The Container is build for x68 Architecture. In case of e.g. Apple Silicon Processors or other ARM based systems, Docker needs to be provided with an additional flag when running the container. More details can be found [here](https://forums.docker.com/t/run-x86-intel-and-arm-based-images-on-apple-silicon-m1-macs/117123)
 
 ## Getting started with the Container
+- To get the latest Container Image, run the following command:
+```bash
+docker pull ghcr.io/securitysilverbacks/sap-attacksurfacediscovery:latest
+```
 
-# Preparing the Environment
+> To update the Image to the latest release, use the same command as documented above.
+
+- To execute the Container and access the environment, use the following command:
+```bash
+# the option '--rm' will delete the container after exit
+# the option '-it' allows to access the container in the interactive mode
+docker run --rm -it ghcr.io/securitysilverbacks/sap-attacksurfacediscovery:latest
+
+# In case, the /work folder should be shared with the host, use the following command
+# This will mount the current working directory (pwd) to hte /work directory in the container
+docker run --rm -it -v $(pwd):/work ghcr.io/securitysilverbacks/sap-attacksurfacediscovery:latest
+```
+
+# Manual Setup
 ## Setup NMAP ERPscan probes
 
 After installing the appropriate tools, we start by detecting SAP services that can present a risk to your organization if misused or misconfigured.
