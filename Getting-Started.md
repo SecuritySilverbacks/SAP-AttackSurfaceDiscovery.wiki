@@ -13,6 +13,18 @@ We have conducted our tests using __Ubuntu 22.04__ and __Windows OS__, were nece
 |nuclei |`go install -v github.com/projectdiscovery/nuclei/v2/cmd/nuclei@latest`| Open Source Security scanner which can be easily customized and extended. |
 |Metasploit Framework |`curl https://raw.githubusercontent.com/rapid7/metasploit-omnibus/master/config/templates/metasploit-framework-wrappers/msfupdate.erb > msfinstall && chmod 755 msfinstall && ./msfinstall`| Metasploit is a framework which contains tools, exploits, scanners and capabitlies which are helpfull for security professions. More can be found on their [Gihub Repository](https://github.com/rapid7/metasploit-framework) |
 
+# Quickstart
+To provide an fast and easy way to setup all the tools, scripts and environments explained and described in this Project, a "ready to run" Conatiner images is provided. This includes all the tools and scripts already pre installed. In addtion can it be used as a sandbox environment which does not effect the underlaying operating system.
+
+This section will provide an overview on how the Container is structured and how to get started with the environment. 
+
+## About the Container
+
+
+## Reqirements
+
+## Getting started with the Container
+
 # Preparing the Environment
 ## Setup NMAP ERPscan probes
 
