@@ -116,3 +116,4 @@ ex4mpl3.com:8443
 1.1.1.1
 2.2.2.2:8101
 ```
+> The repository includes a tool which allows to extract all necessary port and IP/Hostname information from an nmap scan to generate a list of targets which can be used with Nuclei. More details can be found [here]()
