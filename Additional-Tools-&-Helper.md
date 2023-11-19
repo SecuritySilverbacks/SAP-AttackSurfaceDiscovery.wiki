@@ -24,3 +24,4 @@ python3 nmap2nuclei-targets.py -i scanresult.xml -o target-list.txt
 > by using the flag `-v`, the target list will be also printed on the screen.
 
 - Example:
+![image](https://github.com/SecuritySilverbacks/SAP-AttackSurfaceDiscovery/assets/68017536/7c5ce2e2-de2a-4c85-9d33-75e279b24b84)
