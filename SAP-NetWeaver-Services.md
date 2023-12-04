@@ -120,7 +120,7 @@ SAP Start Service offers various web methods as SOAP web services to control the
 SAP note [1439348](https://me.sap.com/notes/1439348) describes, how web methods can be protected and the access can be adjusted to provide more security.
 
 To enumerate the unprotected web methods the `sapstartsrv-enumeration` tool can be used.
-The tool can be found here: https://github.com/randomstr1ng/sapstartsrv-enumeration
+The tool can be found here: https://github.com/randomstr1ng/sapstartsrv-enumeration or within the provided container image: `/tools/sapstartsrv-enumeration/sapstartsrv-enum.py`
 
 Example to retrieve a list of unprotected methods:
 ```bash
