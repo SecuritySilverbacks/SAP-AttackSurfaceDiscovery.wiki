@@ -75,12 +75,14 @@ nmap -sSVC -n -Pn -p3900-3999,3600-3699,8100-8199,44400-44499 --datadir . <Targe
 ```bash
 nuclei -t nuclei-sap-templates/sap_message_server/sap-message-server-http-detection.yaml -u <Target Address/Domain Name>
 ```
+<img width="845" alt="Screenshot 2023-12-17 at 10 54 05" src="https://github.com/SecuritySilverbacks/SAP-AttackSurfaceDiscovery/assets/68017536/ac836894-d6d9-46db-9c25-367eb464ddc7">
 
 - HTTP service instance information extraction
 > Replace the <Target Address/Domain Name> with the IP addresses. Alternative, specify a list of Domains/IP Addresses using option -l
 ```bash
 nuclei -t nuclei-sap-templates/sap_message_server/sap-message-server-instance-information-leak.yaml -u <Target Address/Domain Name>
 ```
+<img width="1067" alt="Screenshot 2023-12-17 at 10 57 57" src="https://github.com/SecuritySilverbacks/SAP-AttackSurfaceDiscovery/assets/68017536/14f1144c-e1e6-471d-9b11-d7e9c3e0b5fc">
 
 - TCP service discovery & identification (internal and external port)
 > Replace the <Target Address/Domain Name> with the IP addresses. Alternative, specify a list of Domains/IP Addresses using option -l
@@ -99,12 +101,14 @@ nuclei -t nuclei-sap-templates/sap_message_server/sap-message-server-internal-se
 ```bash
 nuclei -t nuclei-sap-templates/sap_message_server/sap-message-server-check-monitor-status.yaml -u <Target Address/Domain Name>
 ```
+<img width="893" alt="Screenshot 2023-12-17 at 11 03 04" src="https://github.com/SecuritySilverbacks/SAP-AttackSurfaceDiscovery/assets/68017536/a7a73f27-5bf4-44da-868e-3a29c31717fa">
 
 - TCP service get message server admin port config
 > Replace the <Target Address/Domain Name> with the IP addresses. Alternative, specify a list of Domains/IP Addresses using option -l
 ```bash
 nuclei -t nuclei-sap-templates/sap_message_server/sap-message-server-check-admin-port.yaml -u <Target Address/Domain Name>
 ```
+<img width="861" alt="Screenshot 2023-12-17 at 11 04 23" src="https://github.com/SecuritySilverbacks/SAP-AttackSurfaceDiscovery/assets/68017536/a0392fe6-46cf-411c-8829-1d0d18627ddf">
 
 ## Background
 
