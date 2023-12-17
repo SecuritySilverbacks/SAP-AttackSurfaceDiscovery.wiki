@@ -119,3 +119,30 @@ nuclei -w nuclei-sap-templates/workflow-sap_cc.yaml -u <Target URL>
 ## Additional Information & Tools
 - [Cloud Connector, explained in simple terms](https://blogs.sap.com/2022/02/03/cloud-connector-explained-in-simple-terms/)
 - [Cloud Connector Security Guide](https://help.sap.com/docs/connectivity/sap-btp-connectivity-cf/cloud-connector-security)
+
+# SAP Web Dispatcher
+
+`Short Service description and everything you need to know`
+
+### Used Network Ports
+
+- `<Port>/<Protocol>`
+
+
+## Discovery
+### Shodan queries
+
+- `Include Shodan Queries here`
+
+### Nmap
+
+- `Include NMAP Commands here`
+
+### Nuclei
+`Short explanantion of provided nuclei templates and how they can be used`
+
+## Background
+`If necesarry, provide background information about the service and vulnerabilites.`
+
+## Additional Information & Tools
+`Include references to additional tools and information like pysap, metasploit, etc.`

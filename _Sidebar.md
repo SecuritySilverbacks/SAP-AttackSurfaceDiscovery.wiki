@@ -9,6 +9,7 @@
 - **[Independent SAP Services](Independent-SAP-Services)**
     - **[SAPRouter](Independent-SAP-Services#saprouter)**
     - **[SAP Cloud Connector](Independent-SAP-Services#sap-cloud-connector)**
+    - **[SAP Web Dispatcher](Independent-SAP-Services#sap-web-dispatcher)**
 - **[SAP NetWeaver Services](SAP-NetWeaver-Services)**
     - **[SAP RFC Gateway](SAP-NetWeaver-Services#sap-rfc-gateway)**
     - **[SAP Internet Graphics Server](SAP-NetWeaver-Services#sap-internet-graphic-server-igs)**
