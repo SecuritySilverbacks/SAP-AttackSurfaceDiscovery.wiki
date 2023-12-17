@@ -4,7 +4,8 @@
     - **[How to contribute](home#how-to-contribute)**
 - **[Getting Started](Getting-Started)**
     - **[Tools & Environment](Getting-Started#tools--environment-used)**
-    - **[Preparation](Getting-Started#preparing-the-environment)**
+    - **[Quickstart](Getting-Started#quickstart)**
+    - **[Manual Setup](Getting-Started#manual-setup)**
 - **[Independent SAP Services](Independent-SAP-Services)**
     - **[SAPRouter](Independent-SAP-Services#saprouter)**
     - **[SAP Cloud Connector](Independent-SAP-Services#sap-cloud-connector)**
@@ -16,3 +17,5 @@
     - **[SAP Start Service](SAP-NetWeaver-Services#sap-start-service)**
 - **[SAP Databases](SAP-Databases)**
     - **[SAP HANA](SAP-Databases#sap-hana)**
+- **[Additional Tools & Helper](Additional-Tools-&-Helper)**
+    - **[nmap2nuclei-targets.py](Additional-Tools-&-Helper#nmap2nuclei-targetspy)**
