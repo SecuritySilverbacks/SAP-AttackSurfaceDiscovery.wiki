@@ -46,7 +46,7 @@ SAP Message Server Internal Port provides cluster management services between th
 
 ## Discovery
 ### Shodan queries
-- `"SAP Message Server, release"`
+- `"SAP Message Server, release"` (HTTP/s service)
 
 ### Nmap
 > Replace the `<Target Address(es)/Domain Name>` with the IP addresses e.g. discovered via Shodan
@@ -70,9 +70,64 @@ nmap -sSVC -n -Pn -p3900-3999,3600-3699,8100-8199,44400-44499 --datadir . <Targe
 
 ### Nuclei
 
+- HTTP service discovery & identification
+> Replace the <Target Address/Domain Name> with the IP addresses. Alternative, specify a list of Domains/IP Addresses using option -l
+```bash
+nuclei -t nuclei-sap-templates/sap_message_server/sap-message-server-http-detection.yaml -u <Target Address/Domain Name>
+```
+
+- HTTP service instance information extraction
+> Replace the <Target Address/Domain Name> with the IP addresses. Alternative, specify a list of Domains/IP Addresses using option -l
+```bash
+nuclei -t nuclei-sap-templates/sap_message_server/sap-message-server-instance-information-leak.yaml -u <Target Address/Domain Name>
+```
+
+- TCP service discovery & identification (internal and external port)
+> Replace the <Target Address/Domain Name> with the IP addresses. Alternative, specify a list of Domains/IP Addresses using option -l
+```bash
+nuclei -t nuclei-sap-templates/sap_message_server/sap-message-server-tcp-service-detection.yaml -u <Target Address/Domain Name>
+```
+
+- TCP service get message server acl info
+> Replace the <Target Address/Domain Name> with the IP addresses. Alternative, specify a list of Domains/IP Addresses using option -l
+```bash
+nuclei -t nuclei-sap-templates/sap_message_server/sap-message-server-internal-service-aclinfo-dump.yaml -u <Target Address/Domain Name>
+```
+
+- TCP service get message server monitoring mode status
+> Replace the <Target Address/Domain Name> with the IP addresses. Alternative, specify a list of Domains/IP Addresses using option -l
+```bash
+nuclei -t nuclei-sap-templates/sap_message_server/sap-message-server-check-monitor-status.yaml -u <Target Address/Domain Name>
+```
+
+- TCP service get message server admin port config
+> Replace the <Target Address/Domain Name> with the IP addresses. Alternative, specify a list of Domains/IP Addresses using option -l
+```bash
+nuclei -t nuclei-sap-templates/sap_message_server/sap-message-server-check-admin-port.yaml -u <Target Address/Domain Name>
+```
+
 ## Background
 
+The SAP Message Server runs a separat process as part of the SCS (SAP Central Services)/ASCS (ABAP SCS) and is used to distrubute traffic according to the load of the SAP application Server. There is only one Message Server per SAP System. In addtion to the loadbalancing, the Message Server is also used for internal communication (i.e. between instances) and the distribution of logon/logongroups for SAP GUI, SAP RFC and HTTP traffic.
+
+Due to security rewuirements, the internal and external communication is split between two separat ports (internal and external port). 
+- The internal port is used for the inter-SAP-System communication and allows to read and write data.
+- The external port is used for the distribution of logins and allows read-only access only!
+
+If an attacker is able to access the internal Message Server port due to missing security controls (i.e. missing ACL, missing Host/Network Firewall), the following attack scenarios can be possible (any many more):
+- The attack allows to register a new Application Server to Mitm user sessions and capture credentials
+- The attack allows to register a new Appliaction Server which then bypassed i.e. RFC Gateway ACL ([10KBlaze/Betrusted attack](https://github.com/gelim/sap_ms))
+- The attack allows to change update message server parameters like enable the administrative port (`ms/admin_port`) which then allows to have full permission to adjust the SAP System configuration through the administrative port.
+
+An public demonstration of the abilities to attack an SAP System trough the SAP Message Server can be found at the [OPCDE talk from 2019 by by Mathieu Geli, Dmitry Chastuhin](https://github.com/msuiche/OPCDE/tree/master/2019/Emirates/(SAP)%20Gateway%20to%20Heaven%20-%20Dmitry%20Chastuhin%2C%20Mathieu%20Geli)
+
 ## Additional Information & Tools
+
+- [SAP Message Server Security Research (10KBlaze)](https://github.com/gelim/sap_ms)
+- [OPCDE talk from 2019 by by Mathieu Geli, Dmitry Chastuhin](https://github.com/msuiche/OPCDE/tree/master/2019/Emirates/(SAP)%20Gateway%20to%20Heaven%20-%20Dmitry%20Chastuhin%2C%20Mathieu%20Geli)
+- [Security Settings for the SAP Message Server](https://help.sap.com/docs/SAP_NETWEAVER_750/d0739d980ecf42ae9f3b4c19e21a4b6e/47c56a6938fb2d65e10000000a42189c.html?locale=en-US)
+- **SAP Notes**:
+	- [821875 - Security settings in the message server](https://me.sap.com/notes/821875)
 
 
 # SAP Internet Communication Manager (ICM)
