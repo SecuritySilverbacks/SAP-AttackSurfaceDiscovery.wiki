@@ -122,21 +122,37 @@ nuclei -w nuclei-sap-templates/workflow-sap_cc.yaml -u <Target URL>
 
 # SAP Web Dispatcher
 
-`Short Service description and everything you need to know`
+The [SAP Web Dispatcher](https://help.sap.com/docs/ABAP_PLATFORM_NEW/683d6a1797a34730a6e005d1e8de6f22/488fe37933114e6fe10000000a421937.html?locale=en-US) is a reverse proxy solution from SAP. It is commonly located between the Isternet and the SAP Systems. SAP Web Dispatcher allows to loadbalance incomming http traffic between multiple SAP Application server.
 
 ### Used Network Ports
 
-- `<Port>/<Protocol>`
+ SAP Web Dispatcher allows to configure the ports and has no static predefined ports. See below examples of common and often used http/s ports used with SAP.
+
+- `80/tcp`
+- `443/tcp`
+- `8000/tcp`
+- `any other potential port which hosts a webservice`
+
+If SAP Web Dispatcher is used together with SAP HANA, the following ports are used by the service.
+
+> xx = Instance Number of the correlating SAP Instance Number
+- `80xx/tcp` (as part of SAP HANA)
+- `43xx/tcp` (as part of SAP HANA)
 
 
 ## Discovery
 ### Shodan queries
+- `"server: Web Dispatcher"`
 
-- `Include Shodan Queries here`
+### Hunter.how queries
+- `web.body="SAP Web Dispatcher"&&header="sap"`
+- `header="Server: Web Dispatcher"` (newer releases > 7.77)
 
 ### Nmap
-
-- `Include NMAP Commands here`
+> Replace the `<Target Address(es)/Domain Name>` with the IP addresses e.g. discovered via Shodan/Hunter.how and `<Port>` with the identified port or just do a generic without the `-p` option.
+```bash
+nmap -sSVC -n -Pn -p<Port> <Target Address(es)/Domain Name>
+```
 
 ### Nuclei
 `Short explanantion of provided nuclei templates and how they can be used`
