@@ -156,6 +156,7 @@ If SAP Web Dispatcher is used together with SAP HANA, the following ports are us
 ```bash
 nmap -sSVC -n -Pn -p<Port> <Target Address(es)/Domain Name>
 ```
+![Screenshot from 2023-12-24 15-47-04](https://github.com/SecuritySilverbacks/SAP-AttackSurfaceDiscovery/assets/68017536/2f3901e2-9293-4c5b-937d-604357b6114d)
 
 ### Nuclei
 `Short explanantion of provided nuclei templates and how they can be used`
