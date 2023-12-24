@@ -122,7 +122,10 @@ nuclei -w nuclei-sap-templates/workflow-sap_cc.yaml -u <Target URL>
 
 # SAP Web Dispatcher
 
-The [SAP Web Dispatcher](https://help.sap.com/docs/ABAP_PLATFORM_NEW/683d6a1797a34730a6e005d1e8de6f22/488fe37933114e6fe10000000a421937.html?locale=en-US) is a reverse proxy solution from SAP. It is commonly located between the Isternet and the SAP Systems. SAP Web Dispatcher allows to loadbalance incomming http traffic between multiple SAP Application server.
+The [SAP Web Dispatcher](https://help.sap.com/docs/ABAP_PLATFORM_NEW/683d6a1797a34730a6e005d1e8de6f22/488fe37933114e6fe10000000a421937.html?locale=en-US) is a reverse proxy solution from SAP. It is commonly located between the Isternet and the SAP Systems. SAP Web Dispatcher allows to loadbalance incomming http traffic between multiple SAP Application server, includes capabilities to filter for specific url paths and allow or reject session in general.
+The http access logging contains more details compared to the SAP Internet Communication Manager (ICM) itself.
+
+SAP Web Dispatcher provides it's own administrative http portal which can be a hughe security risk when exposed to the broad internet.
 
 ### Used Network Ports
 
