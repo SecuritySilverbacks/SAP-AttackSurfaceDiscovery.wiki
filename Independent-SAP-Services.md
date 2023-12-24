@@ -165,4 +165,5 @@ nmap -sSVC -n -Pn -p<Port> <Target Address(es)/Domain Name>
 `If necesarry, provide background information about the service and vulnerabilites.`
 
 ## Additional Information & Tools
-`Include references to additional tools and information like pysap, metasploit, etc.`
+- [CVE-2022-22536 - Request smuggling and request concatenation in SAP NetWeaver, SAP Content Server and SAP Web Dispatcher](https://blogs.sap.com/2022/02/11/remediation-of-cve-2022-22536-request-smuggling-and-request-concatenation-in-sap-netweaver-sap-content-server-and-sap-web-dispatcher/)
+- [CVE-2022-22536 scanner](https://github.com/Onapsis/onapsis_icmad_scanner)
