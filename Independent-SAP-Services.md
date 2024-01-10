@@ -113,7 +113,7 @@ nuclei -t nuclei-sap-templates/sap_cloud_connector/sap-cc-default-credentials.ya
 > Replace the <Target Address/Domain Name> with the IP addresses. Alternative, specify a list of Domains/IP Addresses using option -l
 > It is required to provide an URL including the port as input e.g. https://<IP/Hostname>:8443
 ```bash
-nuclei -w nuclei-sap-templates/workflow-sap_cc.yaml -u <Target URL>
+nuclei -w nuclei-sap-templates/workflow-sap-cc.yaml -u <Target URL>
 ```
 
 ## Additional Information & Tools
@@ -175,6 +175,7 @@ nuclei -t nuclei-sap-templates/sap_web_dispatcher/sap-web-dispatcher-detection.y
 nuclei -t nuclei-sap-templates/sap_web_dispatcher/sap-web-dispatcher-admin-portal.yaml -u <Target URL>
 ```
 ![Screenshot 2024-01-10 at 14 10 16](https://github.com/SecuritySilverbacks/SAP-AttackSurfaceDiscovery/assets/68017536/80df5aa6-1a8d-49dc-af2a-3a0850c1ba84)
+
 
 ## Additional Information & Tools
 - [CVE-2022-22536 - Request smuggling and request concatenation in SAP NetWeaver, SAP Content Server and SAP Web Dispatcher](https://blogs.sap.com/2022/02/11/remediation-of-cve-2022-22536-request-smuggling-and-request-concatenation-in-sap-netweaver-sap-content-server-and-sap-web-dispatcher/)
