@@ -159,10 +159,22 @@ nmap -sSVC -n -Pn -p<Port> <Target Address(es)/Domain Name>
 ![Screenshot from 2023-12-24 15-47-04](https://github.com/SecuritySilverbacks/SAP-AttackSurfaceDiscovery/assets/68017536/2f3901e2-9293-4c5b-937d-604357b6114d)
 
 ### Nuclei
-`Short explanantion of provided nuclei templates and how they can be used`
+- Only service discovery
+> Replace the <Target Address/Domain Name> with the IP addresses. Alternatively, specify a list of Domains/IP Addresses using option -l
+> There is no need to specify the Port but it is required to provide a URL as input e.g. https://<IP/Hostname>
+```bash
+nuclei -t nuclei-sap-templates/sap_web_dispatcher/sap-web-dispatcher-detection.yaml -u <Target URL>
+```
+![Screenshot 2024-01-10 at 14 15 50](https://github.com/SecuritySilverbacks/SAP-AttackSurfaceDiscovery/assets/68017536/e17e9f4f-5fa3-4140-8ec4-411aa8a5ba75)
 
-## Background
-`If necesarry, provide background information about the service and vulnerabilites.`
+
+- Discovery of Admin Web interface
+> Replace the <Target Address/Domain Name> with the IP addresses. Alternatively, specify a list of Domains/IP Addresses using option -l
+> There is no need to specify the Port but it is required to provide a URL as input e.g. https://<IP/Hostname>
+```bash
+nuclei -t nuclei-sap-templates/sap_web_dispatcher/sap-web-dispatcher-admin-portal.yaml -u <Target URL>
+```
+![Screenshot 2024-01-10 at 14 10 16](https://github.com/SecuritySilverbacks/SAP-AttackSurfaceDiscovery/assets/68017536/80df5aa6-1a8d-49dc-af2a-3a0850c1ba84)
 
 ## Additional Information & Tools
 - [CVE-2022-22536 - Request smuggling and request concatenation in SAP NetWeaver, SAP Content Server and SAP Web Dispatcher](https://blogs.sap.com/2022/02/11/remediation-of-cve-2022-22536-request-smuggling-and-request-concatenation-in-sap-netweaver-sap-content-server-and-sap-web-dispatcher/)
