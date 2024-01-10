@@ -181,7 +181,17 @@ nuclei -t nuclei-sap-templates/sap_web_dispatcher/sap-web-dispatcher-admin-porta
 > It is required to provide an URL including the port as input e.g. https://<IP/Hostname>:8443
 ```bash
 nuclei -w nuclei-sap-templates/workflow-sap-web-dispatcher.yaml -u <Target URL>
+```
+
+- scan for CVE-2022-22536 vulnerability
+> Replace the <Target Address/Domain Name> with the IP addresses. Alternative, specify a list of Domains/IP Addresses using option -l
+> It is required to provide an URL including the port as input e.g. https://<IP/Hostname>:8443
+```bash
+nuclei -t https://raw.githubusercontent.com/projectdiscovery/nuclei-templates/main/http/cves/2022/CVE-2022-22536.yaml -u <Target URL>
+```
+
 
 ## Additional Information & Tools
 - [CVE-2022-22536 - Request smuggling and request concatenation in SAP NetWeaver, SAP Content Server and SAP Web Dispatcher](https://blogs.sap.com/2022/02/11/remediation-of-cve-2022-22536-request-smuggling-and-request-concatenation-in-sap-netweaver-sap-content-server-and-sap-web-dispatcher/)
 - [CVE-2022-22536 scanner](https://github.com/Onapsis/onapsis_icmad_scanner)
+- [CVE-2022-222536 nuclei template](https://raw.githubusercontent.com/projectdiscovery/nuclei-templates/main/http/cves/2022/CVE-2022-22536.yaml)
