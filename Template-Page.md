@@ -12,6 +12,10 @@
 
 - `Include Shodan Queries here`
 
+### Hunter.how queries
+
+- `Includer Hunter.how queries here`
+
 ### Nmap
 
 - `Include NMAP Commands here`

@@ -1,35 +1,85 @@
 This Section includes information and details about Services provided by SAP NetWeaver deployments. This includes Services like SAP RFC Gateway, SAP Message Server, SAP Internet Communication Manager, etc.
 
 # SAP RFC Gateway
-SAP RFC Gateway is a gateway service which standalone, or as part of an SAP ABAP system provides service for the proprietary RFC protocol. Unpatched, or misconfigured installations can yield to full system compromise. Up to unauthenticated remote code execution vulnerabilities. By default, the RFC protocol is not encrypted. Communication encryption has to be set up by the use of [SNC](https://help.sap.com/viewer/e73bba71770e4c0ca5fb2a3c17e8e229/LATEST/en-US/e656f466e99a11d1a5b00000e835363f.html).
+SAP RFC Gateway is a gateway service which standalone, or as part of an SAP ABAP system provides service for the proprietary RFC protocol. Unpatched, or misconfigured installations can yield to full system compromise. Up to unauthenticated remote code execution vulnerabilities. By default, the RFC protocol is not encrypted. Communication encryption has to be set up by the use of [SNC](https://help.sap.com/viewer/e73bba71770e4c0ca5fb2a3c17e8e229/LATEST/en-US/e656f466e99a11d1a5b00000e835363f.html) (**S**ecure **N**etwork **C**ommunication).
 
-|Port | Used Tools| Additional Notes|
-|:--------|:------------|:----------------|
-|3300 | NMAP, NMAP erpscan|
+### Used Network Ports
+> xx = Instance Number of the correlating SAP Instance Number
 
-If the initial scan has not identified any open ports for the SAP Gateway, you can try to scan with the below command specifying the SAP Gateway port if it is not the default one.
+- `33xx` (unencrypted communication)
+- `48xx` (encrypted communication (SNC enabled))
+
+## Discovery
+### Shodan queries
+
+> At the time of writing the section, Shodan does not scan ports which are used by this service. Therefore, no information/queries are available.
+
+### Hunter.how queries
+
+- `protocol=="sapgateway"`
+
+### Nmap
+
+- Scan for RFC Gateway port
 ```bash
-nmap -sV -R -p 3300 -Pn <target>
+nmap -sV -R -p3300-3399 -Pn <Target Address(es)/Domain Name>
 ```
-To automate the process for better detection you can use the files found in the 3300 zip file found [here](SAP_Research_Tools). Using the Python script found in the files, read the SAP info where possible (from a Windows machine and adjust in script sysnr=XX to correct system number):
+- Scan for SNC enabled RFC Gateway port
 ```bash
-py.exe SAPinfo_WIN_v2.py <filename_with_ip_addresses>
+nmap -sV -R -p4800-4899 -Pn <Target Address(es)/Domain Name>
 ```
-To check whether the gateway is vulnerable use the Gateway_Scanner_RESEARCH_V0.1.py file found [here](SAP_Research_Tools)
+- Scan all potential ports using [NMAP ERPscan probes](https://github.com/SecuritySilverbacks/SAP-AttackSurfaceDiscovery/wiki/Getting-Started#setup-nmap-erpscan-probes) service probes
 ```bash
-py.exe Gateway_Scanner_RESEARCH_V0.1.py <filename_with_ip_addresses>
+nmap -sSVC -n -Pn -p3300-3399,4800-4899 --datadir . <Target Address(es)/Domain Name>
 ```
 
 # SAP Internet Graphic Server (IGS)
 SAP Internet Graphic Server (IGS) provides services to generate web graphics. It can run standalone or intergrated in an SAP system. When certain patches are missing the IGS can be vulnerable to various [attacks](https://cve.mitre.org/cgi-bin/cvekey.cgi?keyword=SAP+IGS) yielding for example to arbitrary remote file manipulation or denial of service.
 
-|Port | Used Tools| Additional Notes|
-|:--------|:------------|:----------------|
-|40080 | NMAP, NMAP erpscan|
+### Used Network Ports
+> xx = Instance Number of the correlating SAP Instance Number
 
-If the initial scan has not identified any open ports for the SAP Internet Graphic Server, you can try to scan with the below command specifying the SAP Internet Graphic Server port if it is not the default one.
+- `4xx00` (Internet Graphics Server Multiplexer)
+- `4xx01 - 4xx79` (Internet Graphics Server Portwatcher)
+- `4xx80 - 4xx99` (Internet Graphics Server HTTP service)
+
+## Discovery
+### Shodan queries
+
+- ``
+
+### Hunter.how queries
+
+- ``
+
+### Nmap
+
+- Scan for Internet Graphics Server Multiplexer port
 ```bash
-nmap -sV -R -p 40080 -Pn <target>
+nmap -sV -R -p40000-49900 -Pn <Target Address(es)/Domain Name>
+```
+- Scan for Internet Graphics Server Portwatcher port
+
+> replace `xx` with the corresponding instance number
+
+```bash
+nmap -sV -R -p4xx01-4xx79 -Pn <Target Address(es)/Domain Name>
+```
+
+- Scan for Internet Graphics Server HTTP port
+
+> replace `xx` with the corresponding instance number
+
+```bash
+nmap -sV -R -p4xx80-4xx99 -Pn <Target Address(es)/Domain Name>
+```
+
+- Scan all potential ports using [NMAP ERPscan probes](https://github.com/SecuritySilverbacks/SAP-AttackSurfaceDiscovery/wiki/Getting-Started#setup-nmap-erpscan-probes) service probes
+
+> Replace `<port/<portrange>` with the identified port(s)
+
+```bash
+nmap -sSVC -n -Pn -p<port/portrange> --datadir . <Target Address(es)/Domain Name>
 ```
 
 # SAP Message Server
@@ -47,6 +97,10 @@ SAP Message Server Internal Port provides cluster management services between th
 ## Discovery
 ### Shodan queries
 - `"SAP Message Server, release"` (HTTP/s service)
+
+### Hunter.how queries
+- `header="SAP Message Server, release"&&protocol=="http"` (HTTP/s service)
+- `protocol=="sapms"` (Internal & External service)
 
 ### Nmap
 > Replace the `<Target Address(es)/Domain Name>` with the IP addresses e.g. discovered via Shodan
@@ -152,7 +206,10 @@ The SAP Start Service is used by SAP MC and SAP MMC.
 ## Discovery
 ### Shodan queries
 
-> At the time of writing the section, Shodan does not scan ports which are used by this service. Therfore, no information/queries are availible.
+> At the time of writing the section, Shodan does not scan ports which are used by this service. Therefore, no information/queries are available.
+ 
+### Hunter.how queries
+- `web.title="SAP Management Console" and (protocol=="http" or protocol=="https")`
 
 ### Nmap
 > Replace the `<Target Address(es)/Domain Name>` with the IP addresses e.g. discovered via Shodan

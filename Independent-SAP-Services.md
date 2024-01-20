@@ -11,6 +11,9 @@ This Section includes information and details about independent SAP Services lik
 - `port:3299 !HTTP Network packet too big`
 - `port:3299 product:"SAProuter"`
 
+### Hunter.how queries
+- `ip.port=="3299"&&protocol=="saprouter"`
+
 ### Nmap
 > Replace the `<Target Address(es)/Domain Name>` with the IP addresses e.g. discovered via Shodan
 ```bash
@@ -85,6 +88,9 @@ Due to the sensitivity and criticality of the information, it is important to pr
 ### Shodan queries
 - `title:"Login" port:8443 product:"Apache Tomcat/Coyote JSP engine" http.component:"OpenUI5"`
 - `title:"Login" port:8443 product:"Apache Tomcat/Coyote JSP engine" http.favicon.hash:-425273705`
+
+### Hunter.how queries
+- ``
 
 ### Nmap
 > Replace the `<Target Address(es)/Domain Name>` with the IP addresses e.g. discovered via Shodan
