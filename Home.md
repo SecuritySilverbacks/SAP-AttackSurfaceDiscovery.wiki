@@ -21,6 +21,7 @@ Below is a list of how you can benefit from the different research areas of the 
 > - SAP Message Server
 > - SAP RFC
 > - SAP Start Service
+> - SAP Web Dispatcher
 > - HANA Database
 
 - Conducting further analysis of the discovered services
