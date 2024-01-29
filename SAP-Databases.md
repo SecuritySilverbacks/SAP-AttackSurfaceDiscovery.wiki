@@ -12,3 +12,5 @@ If the initial scan has not identified any open ports for the HANA Database, you
 ```bash
 nmap -sV -R -p 30015 -Pn <target>
 ```
+
+# SAP ASE (Sybase ASE)
