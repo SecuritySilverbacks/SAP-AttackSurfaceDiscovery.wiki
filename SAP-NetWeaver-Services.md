@@ -1,5 +1,40 @@
 This Section includes information and details about Services provided by SAP NetWeaver deployments. This includes Services like SAP RFC Gateway, SAP Message Server, SAP Internet Communication Manager, etc.
 
+# SAP Dispatcher (Disp+Work)
+An SAP System consists of one dispatcher per instance, that just handles the communication to the frontends (eg. SAP GUI) and many work processes, that get the "work" dispatched from the dispatcher connected to the database, and process all the ABAP coding.
+The protocol used by SAP GUI to connect to the SAP Dispatcher is called SAP DIAG.
+Unpatched, or misconfigured installations can yield to full system compromise. Up to unauthenticated remote code execution vulnerabilities. 
+Besides vulnerabilities within the process binary, exposing the port can lead to brute force or man-in-the-middle attacks.
+By default, access to the dispatcher via the SAP DIAG does not require any encrypted communication. Communication encryption has to be set up by the use of [SNC](https://help.sap.com/viewer/e73bba71770e4c0ca5fb2a3c17e8e229/LATEST/en-US/e656f466e99a11d1a5b00000e835363f.html) (**S**ecure **N**etwork **C**ommunication). By default, SAP DIAG is compressed and not encrypted which allows to easily sniff end decompress traffic on the wire.
+
+### Used Network Ports
+> xx = Instance Number of the correlating SAP Instance Number
+> Note - SAP Enqueue Server is also using a port in the range of 3200-3299!
+- `32xx`
+
+## Discovery
+### Shodan queries
+
+### Hunter.how queries
+- `protocol=="sapdisp" or protocol=="sapgui" or protocol=="sapdisp/sapgui"`
+
+### Nmap
+
+- Scan for SAP Dispatcher port
+```bash
+nmap -sV -R -p3200-3299 -Pn <Target Address(es)/Domain Name>
+```
+- Scan all ports using [NMAP ERPscan probes](https://github.com/SecuritySilverbacks/SAP-AttackSurfaceDiscovery/wiki/Getting-Started#setup-nmap-erpscan-probes) service probes
+```bash
+nmap -sSVC -n -Pn -p3200-3299 --datadir . <Target Address(es)/Domain Name>
+```
+## Additional Information & Tools
+- [CVE-2012-2611](https://nvd.nist.gov/vuln/detail/cve-2012-2611)
+- [SNCscan](https://github.com/usdAG/sncscan) Tool for analyzing SAP Secure Network Communications (SNC)
+
+### Metasploit Framework Modules
+- `exploit/windows/misc/sap_netweaver_dispatcher`
+
 # SAP RFC Gateway
 SAP RFC Gateway is a gateway service which standalone, or as part of an SAP ABAP system provides service for the proprietary RFC protocol. Unpatched, or misconfigured installations can yield to full system compromise. Up to unauthenticated remote code execution vulnerabilities. By default, the RFC protocol is not encrypted. Communication encryption has to be set up by the use of [SNC](https://help.sap.com/viewer/e73bba71770e4c0ca5fb2a3c17e8e229/LATEST/en-US/e656f466e99a11d1a5b00000e835363f.html) (**S**ecure **N**etwork **C**ommunication).
 
