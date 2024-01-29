@@ -31,6 +31,7 @@ nmap -sSVC -n -Pn -p3200-3299 --datadir . <Target Address(es)/Domain Name>
 ## Additional Information & Tools
 - [CVE-2012-2611](https://nvd.nist.gov/vuln/detail/cve-2012-2611)
 - [SNCscan](https://github.com/usdAG/sncscan) Tool for analyzing SAP Secure Network Communications (SNC)
+- [Wireshark SAP Dissection Plugin](https://github.com/SecureAuthCorp/SAP-Dissection-plug-in-for-Wireshark)
 
 ### Metasploit Framework Modules
 - `exploit/windows/misc/sap_netweaver_dispatcher`
