@@ -90,7 +90,7 @@ Due to the sensitivity and criticality of the information, it is important to pr
 - `title:"Login" port:8443 product:"Apache Tomcat/Coyote JSP engine" http.favicon.hash:-425273705`
 
 ### Hunter.how queries
-- ``
+- `web.title="Login" and protocol=="https" and web.body="sccLogin" and ip.port=="8443"`
 
 ### Nmap
 > Replace the `<Target Address(es)/Domain Name>` with the IP addresses e.g. discovered via Shodan
