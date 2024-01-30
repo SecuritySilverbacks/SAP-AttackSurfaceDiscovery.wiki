@@ -19,6 +19,7 @@ Below is a list of how you can benefit from the different research areas of the 
 > - SAP Cloud Connector
 > - SAP Internet Graphic Server
 > - SAP Message Server
+> - SAP Dispatcher
 > - SAP RFC
 > - SAP Start Service
 > - SAP Web Dispatcher
