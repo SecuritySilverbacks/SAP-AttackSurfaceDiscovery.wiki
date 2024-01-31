@@ -68,6 +68,8 @@ nmap -n --open --datadir . -sV -p $(./sap_ports.py) $TARGET
 # SAP services as they are not added to the default data directory of NMAP
 ```
 
+> Instead of using Nmap to identify SAP Services, [Metasploit Framework](https://github.com/rapid7/metasploit-framework) provides the same capability with the following Module `auxiliary/scanner/sap/sap_service_discovery`
+
 ## Setup nuclei custom SAP templates
 To make use of the workflows and templates of nuclei, also clone the SAP Internet Research repository as this includes the necessary files within the `nuclei-sap-templates` folder.
 ```bash
