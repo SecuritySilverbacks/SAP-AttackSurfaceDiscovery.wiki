@@ -20,10 +20,11 @@ Below is a list of how you can benefit from the different research areas of the 
 > - SAP Internet Graphic Server
 > - SAP Message Server
 > - SAP Dispatcher
-> - SAP RFC
+> - SAP RFC Gateway
 > - SAP Start Service
 > - SAP Web Dispatcher
 > - HANA Database
+> - SAP ASE DB
 
 - Conducting further analysis of the discovered services
 - Aligning discovery with the Core Business Application Security (CBAS) – Security Aptitude Assessment.
