@@ -9,7 +9,7 @@ By default, access to the dispatcher via the SAP DIAG does not require any encry
 
 ### Used Network Ports
 > xx = Instance Number of the correlating SAP Instance Number
-> Note - SAP Enqueue Server is also using a port in the range of 3200-3299!
+> Note - SAP Enqueue Server is also using a port in the range of 3200-3298!
 - `32xx`
 
 ## Discovery
@@ -22,11 +22,11 @@ By default, access to the dispatcher via the SAP DIAG does not require any encry
 
 - Scan for SAP Dispatcher port
 ```bash
-nmap -sV -R -p3200-3299 -Pn <Target Address(es)/Domain Name>
+nmap -sV -R -p3200-3298 -Pn <Target Address(es)/Domain Name>
 ```
 - Scan all ports using [NMAP ERPscan probes](https://github.com/SecuritySilverbacks/SAP-AttackSurfaceDiscovery/wiki/Getting-Started#setup-nmap-erpscan-probes) service probes
 ```bash
-nmap -sSVC -n -Pn -p3200-3299 --datadir . <Target Address(es)/Domain Name>
+nmap -sSVC -n -Pn -p3200-3298 --datadir . <Target Address(es)/Domain Name>
 ```
 
 ### Nuclei
