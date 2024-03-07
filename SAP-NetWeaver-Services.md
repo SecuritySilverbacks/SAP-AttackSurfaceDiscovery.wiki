@@ -15,6 +15,8 @@ By default, access to the dispatcher via the SAP DIAG does not require any encry
 ## Discovery
 ### Shodan queries
 
+> At the time of writing the section, Shodan does not scan ports which are used by this service. Therefore, no information/queries are available.
+
 ### Hunter.how queries
 - `protocol=="sapdisp" or protocol=="sapgui" or protocol=="sapdisp/sapgui"`
 
@@ -235,7 +237,41 @@ An public demonstration of the abilities to attack an SAP System trough the SAP 
 
 
 # SAP Internet Communication Manager (ICM)
---Work in progress--
+The [SAP Internet Communication Manager](https://help.sap.com/docs/SAP_NETWEAVER_750/bd78479f4da741a59f5e2a418bd37908/5a915311b729421089f7706f9ee6771e.html?locale=en-US) (aka SAP ICM) ensures that communication between the SAP System (NetWeaver Application Server) and the outside world via HTTP, HTTPS, and SMTP protocols works properly. To accomplish this task, the SAP ICM provides a web server that serves as the foundation for web-based SAP technologies like Fiori, WebDynpro, or Business Server Pages (BSP).
+The SAP ICM comes with many security-relevant configurations for SSL encryption, cookie handling, authentication requests (HTTP) and even provides a dedicated security log.
+
+SAP ICM increases the attack surface for common Web Application vulnerabilites like the [OWASP Top 10](https://owasp.org/www-project-top-ten/) including like Cross-Site-Scripting (XSS), SQL Injection or Broken Authentication.
+There are some well known attacks like the [Request Smuggling attack (aka ICMAD)](https://www.cisa.gov/news-events/alerts/2022/02/08/critical-vulnerabilities-affecting-sap-applications-employing) or a [Broken Authentication identified within the RFC protocol](https://sec-consult.com/fileadmin/user_upload/sec-consult/Dynamisch/Blogartikel/2023_06/SEC_Consult_Whitepaper_SAP_RFC_Vulnerability_Research_From_RFC_To_RCE.pdf) but also affected Websocket RFC connections.
+### Used Network Ports
+
+> Any common HTTP Port can be configured to be used by SAP ICM 
+
+- Example of common used SAP HTTP(s) ports:
+  - `8000`
+  - `8001`
+  - `8443`
+  - `44300`
+
+## Discovery
+### Shodan queries
+- `"sap-server: true"`
+- `"sap-server: true" "SAP NetWeaver Application Server / ABAP"`
+
+### Hunter.how queries
+
+- `header="sap-server: true" or header="SAP NetWeaver Application Server / ABAP" or header="sap-perf-fesrec"`
+
+### Nmap
+
+- `Include NMAP Commands here`
+
+### Nuclei
+`Short explanantion of provided nuclei templates and how they can be used`
+
+## Additional Information & Tools
+- [CISA Alert regarding ICMAD vulnerability(CVE-2022-22536)](https://www.cisa.gov/news-events/alerts/2022/02/08/critical-vulnerabilities-affecting-sap-applications-employing)
+- [CVE-2022-22536 - ICMAD scanner tool](https://github.com/Onapsis/onapsis_icmad_scanner)
+- [From RFC (Websocket RFC to RCE)](https://sec-consult.com/fileadmin/user_upload/sec-consult/Dynamisch/Blogartikel/2023_06/SEC_Consult_Whitepaper_SAP_RFC_Vulnerability_Research_From_RFC_To_RCE.pdf)
 
 # SAP Start Service
 The SAP start service is a key element of SAP systems as of SAP Systems. The process is called `sapstartsrv.exe` on Windows, and `sapstartsrv` on UNIX/Linux platforms. There is a separate `sapstartsrv` process for each instance, which is responsible for starting,
