@@ -38,12 +38,16 @@ nmap -sSVC -n -Pn -p3200-3298 --datadir . <Target Address(es)/Domain Name>
 ```bash
 nuclei -t /tools/nuclei-sap-templates/sap_dispatcher/sap-dispatcher-detect.yaml -u <Target Address/Domain Name>
 ```
+<img width="776" alt="Screenshot 2024-03-08 at 21 54 22" src="https://github.com/SecuritySilverbacks/SAP-AttackSurfaceDiscovery/assets/68017536/5d03d000-66b0-4a6b-ad0f-a97fe0288ec9">
+
+
 - SAP Dispatcher service instance information extraction
 > Replace the <Target Address/Domain Name> with the IP addresses. Alternative, specify a list of Domains/IP Addresses using option -l
 ```bash
 nuclei -t /tools/nuclei-sap-templates/sap_dispatcher/sap-dispatcher-login-info.yaml -u <Target Address/Domain Name>
 ```
-<img width="788" alt="Screenshot 2024-02-05 at 15 05 14" src="https://github.com/SecuritySilverbacks/SAP-AttackSurfaceDiscovery/assets/68017536/a3756fd1-5776-4800-885f-9a9e51210d63">
+<img width="803" alt="Screenshot 2024-03-08 at 21 56 26" src="https://github.com/SecuritySilverbacks/SAP-AttackSurfaceDiscovery/assets/68017536/cd0e47e0-91c0-46c6-90b5-3ac52e090b0b">
+
 
 ## Additional Information & Tools
 - [CVE-2012-2611](https://nvd.nist.gov/vuln/detail/cve-2012-2611)
