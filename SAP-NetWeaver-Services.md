@@ -299,7 +299,14 @@ nuclei -t nuclei-sap-templates/sap_internet_communication_manager/sap-netweaver-
 nuclei -t nuclei-sap-templates/sap_internet_communication_manager/sap-netweaver-webgui.yaml -u <Target Address/Domain Name>
 ```
 ## Background
+SAP ICM provides a huge amount of different web services and applications.This also includes customer developed services or web applications.
+Therefore it is not easy to specify a simple template to scan for all the different flavours and applications. Within the Nuclei section we have provided some templates for the most common services.
 
+### Service / Endpoint enumeration
+
+### Login Brute Force (SAP WebGUI & Fiori Launchpad)
+
+### WebRFC (Websocket RFC / SOAP RFC)
 
 
 ## Additional Information & Tools
