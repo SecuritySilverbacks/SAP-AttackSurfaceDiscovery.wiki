@@ -267,8 +267,18 @@ There are some well known attacks like the [Request Smuggling attack (aka ICMAD)
 - `header="sap-server: true" or header="SAP NetWeaver Application Server / ABAP" or header="sap-perf-fesrec"`
 
 ### Nmap
+> Replace the `<Target Address(es)/Domain Name>` with the IP addresses e.g. discovered via Shodan
 
-- `Include NMAP Commands here`
+> As the SAP ICM can be configured to use any common HTTP port, it is recommended to scan for common HTTP ports like 80, 443, 8080, 8443, etc. to identify the SAP ICM service.
+
+- Simple scan for HTTP(s) ports
+```bash
+nmap -sV -R -p<Port(s)> -Pn <Target Address(es)/Domain Name>
+```
+- Simple scan using also [NMAP ERPscan probes](https://github.com/SecuritySilverbacks/SAP-AttackSurfaceDiscovery/wiki/Getting-Started#setup-nmap-erpscan-probes) for better Service identification
+```bash
+nmap -sV -R -p<Port(s)> --datadir . -Pn <Target Address(es)/Domain Name>
+```
 
 ### Nuclei
 `Short explanantion of provided nuclei templates and how they can be used`
