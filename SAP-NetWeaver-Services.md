@@ -324,7 +324,7 @@ in the last couple of years, SAP has added CSRF protection mechanism as a defaul
 
 There is a Bruteforce tool available for the SAP Web GUI and SAP Fiori Launchpad which can be found [here](https://github.com/randomstr1ng/sap-webgui-bruteforce). This tool supports the SAP CRSF mechanism. The Repository also includes a Metasploit Framework module which needs to be installed manually.
 
-- Example
+- Example of SAP Web GUI Bruteforce
 ```bash
 ./multi_brute_sap_webgui.py --sid FES --target 192.168.230.30 --user-file user.txt --pass-file passwords.txt
 
