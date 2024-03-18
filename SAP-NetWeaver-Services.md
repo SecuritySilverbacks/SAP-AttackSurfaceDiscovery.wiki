@@ -302,6 +302,13 @@ nuclei -t nuclei-sap-templates/sap_internet_communication_manager/sap-netweaver-
 ```bash
 nuclei -t nuclei-sap-templates/sap_internet_communication_manager/sap-netweaver-webgui.yaml -u <Target Address/Domain Name>
 ```
+
+- SAP Public information disclosure (Url path: `/sap/public/info`)
+> Replace the <Target Address/Domain Name> with the IP addresses. Alternative, specify a list of Domains/IP Addresses using option -l
+```bash
+nuclei -t nuclei-sap-templates/sap_internet_communication_manager/sap-netweaver-info-leak.yaml -u <Target Address/Domain Name>
+```
+
 ## Background
 SAP ICM provides a huge amount of different web services and applications.This also includes customer developed services or web applications.
 Therefore it is not easy to specify a simple template to scan for all the different flavours and applications. Within the Nuclei section we have provided some templates for the most common services.
