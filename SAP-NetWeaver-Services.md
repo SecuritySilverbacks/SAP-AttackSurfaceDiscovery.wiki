@@ -315,7 +315,23 @@ Therefore it is not easy to specify a simple template to scan for all the differ
 
 ### Service / Endpoint enumeration
 
-### Login Brute Force (SAP WebGUI & Fiori Launchpad)
+### Login Bruteforce (SAP WebGUI & Fiori Launchpad)
+SAP provides to major ways for User to interact with SAP Applications - SAP Web GUI (Legacy/Old) and SAP Fiori Launchpad (Modern).  Both of them are web-based and can be accessed via HTTP(s) and are therefore oft exposed to the internet.
+The SAP Web GUI is a web-based interface for accessing SAP applications and is based on the SAP GUI for Windows. The SAP Fiori Launchpad is the entry point to SAP Fiori apps on mobile and desktop devices. Its role is to host SAP Fiori apps and provide access to them in a consistent and well-organized manner.
+in the last couple of years, SAP has added CSRF protection mechanism as a default to their web Applications which prevents older tools from work.
+
+> Important: SAP allows a maximum of 99 Failed logins before a User get's locked out. By default this value is set to 5. Keep this in mind when running an Brute-Force attack.
+
+There is a Bruteforce tool available for the SAP Web GUI and SAP Fiori Launchpad which can be found [here](https://github.com/randomstr1ng/sap-webgui-bruteforce). This tool supports the SAP CRSF mechanism. The Repository also includes a Metasploit Framework module which needs to be installed manually.
+
+- Example
+```bash
+./multi_brute_sap_webgui.py --sid FES --target 192.168.230.30 --user-file user.txt --pass-file passwords.txt
+
+[*] Loading user wordlist...
+[*] Loading password wordlist...
+[+] Username/Password found: security:Security123
+```
 
 ### WebRFC (Websocket RFC / SOAP RFC)
 
@@ -324,6 +340,7 @@ Therefore it is not easy to specify a simple template to scan for all the differ
 - [CISA Alert regarding ICMAD vulnerability(CVE-2022-22536)](https://www.cisa.gov/news-events/alerts/2022/02/08/critical-vulnerabilities-affecting-sap-applications-employing)
 - [CVE-2022-22536 - ICMAD scanner tool](https://github.com/Onapsis/onapsis_icmad_scanner)
 - [From RFC (Websocket RFC to RCE)](https://sec-consult.com/fileadmin/user_upload/sec-consult/Dynamisch/Blogartikel/2023_06/SEC_Consult_Whitepaper_SAP_RFC_Vulnerability_Research_From_RFC_To_RCE.pdf)
+- [Bruteforce for SAP Web GUI & SAP Fiori Launchpad](https://github.com/randomstr1ng/sap-webgui-bruteforce)
 
 ### Metasploit Framework Modules
 - `auxiliary/scanner/sap/sap_soap_rfc_ping`
