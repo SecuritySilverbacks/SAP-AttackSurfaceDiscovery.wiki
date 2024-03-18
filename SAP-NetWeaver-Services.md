@@ -281,12 +281,33 @@ nmap -sV -R -p<Port(s)> --datadir . -Pn <Target Address(es)/Domain Name>
 ```
 
 ### Nuclei
-`Short explanantion of provided nuclei templates and how they can be used`
+- Only service discovery
+> Replace the <Target Address/Domain Name> with the IP addresses. Alternative, specify a list of Domains/IP Addresses using option -l
+```bash
+nuclei -t nuclei-sap-templates/sap_internet_communication_manager/sap-netweaver-icm-detect.yaml -u <Target Address/Domain Name>
+```
+
+- SAP Fiori Launchpad discovery
+> Replace the <Target Address/Domain Name> with the IP addresses. Alternative, specify a list of Domains/IP Addresses using option -l
+```bash
+nuclei -t nuclei-sap-templates/sap_internet_communication_manager/sap-netweaver-fiori-launchpad.yaml -u <Target Address/Domain Name>
+```
+
+- SAP WebGUI discovery
+> Replace the <Target Address/Domain Name> with the IP addresses. Alternative, specify a list of Domains/IP Addresses using option -l
+```bash
+nuclei -t nuclei-sap-templates/sap_internet_communication_manager/sap-netweaver-webgui.yaml -u <Target Address/Domain Name>
+```
+## Background
+
+
 
 ## Additional Information & Tools
 - [CISA Alert regarding ICMAD vulnerability(CVE-2022-22536)](https://www.cisa.gov/news-events/alerts/2022/02/08/critical-vulnerabilities-affecting-sap-applications-employing)
 - [CVE-2022-22536 - ICMAD scanner tool](https://github.com/Onapsis/onapsis_icmad_scanner)
 - [From RFC (Websocket RFC to RCE)](https://sec-consult.com/fileadmin/user_upload/sec-consult/Dynamisch/Blogartikel/2023_06/SEC_Consult_Whitepaper_SAP_RFC_Vulnerability_Research_From_RFC_To_RCE.pdf)
+
+### Metasploit Framework Modules
 
 # SAP Start Service
 The SAP start service is a key element of SAP systems as of SAP Systems. The process is called `sapstartsrv.exe` on Windows, and `sapstartsrv` on UNIX/Linux platforms. There is a separate `sapstartsrv` process for each instance, which is responsible for starting,
