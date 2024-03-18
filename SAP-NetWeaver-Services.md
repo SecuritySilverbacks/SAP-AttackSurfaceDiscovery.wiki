@@ -319,6 +319,24 @@ Therefore it is not easy to specify a simple template to scan for all the differ
 - [From RFC (Websocket RFC to RCE)](https://sec-consult.com/fileadmin/user_upload/sec-consult/Dynamisch/Blogartikel/2023_06/SEC_Consult_Whitepaper_SAP_RFC_Vulnerability_Research_From_RFC_To_RCE.pdf)
 
 ### Metasploit Framework Modules
+- `auxiliary/scanner/sap/sap_soap_rfc_ping`
+- `auxiliary/scanner/sap/sap_soap_rfc_read_table`
+- `auxiliary/scanner/sap/sap_soap_rfc_system_info`
+- `auxiliary/scanner/sap/sap_soap_rfc_susr_rfc_user_interface`
+- `auxiliary/scanner/sap/sap_soap_rfc_sxpg_call_system_exec`
+- `auxiliary/scanner/sap/sap_soap_rfc_dbmcli_sxpg_call_system_command_exec`
+- `auxiliary/scanner/sap/sap_soap_rfc_dbmcli_sxpg_command_exec`
+- `auxiliary/dos/sap/sap_soap_rfc_eps_delete_file`
+- `auxiliary/scanner/sap/sap_soap_rfc_eps_get_directory_listing`
+- `auxiliary/scanner/sap/sap_soap_rfc_pfl_check_os_file_existence`
+- `auxiliary/scanner/sap/sap_soap_rfc_rzl_read_dir`
+- `exploit/multi/sap/sap_soap_rfc_sxpg_call_system_exec`
+- `auxiliary/scanner/sap/sap_soap_rfc_sxpg_command_exec`
+- `exploit/multi/sap/sap_soap_rfc_sxpg_command_exec`
+- `auxiliary/scanner/sap/sap_soap_rfc_brute_login`
+- `auxiliary/scanner/sap/sap_web_gui_brute_login`
+- `auxiliary/scanner/sap/sap_icm_urlscan`
+- `auxiliary/scanner/sap/sap_icf_public_info`
 
 # SAP Start Service
 The SAP start service is a key element of SAP systems as of SAP Systems. The process is called `sapstartsrv.exe` on Windows, and `sapstartsrv` on UNIX/Linux platforms. There is a separate `sapstartsrv` process for each instance, which is responsible for starting,
