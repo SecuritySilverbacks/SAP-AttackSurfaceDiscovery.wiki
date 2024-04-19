@@ -337,6 +337,7 @@ ffuf -u <Target Address/Domain Name and Port>/FUZZ -w /tools/wordlists/sap_icm_p
 > ffuf is an tool which can be used to fuzz endpoints and directories. The `-mc` option can be used to specify multiple status codes to match. This can be useful to exclude common status codes like 400, 401, 403, 404, etc.
 
 Example:
+
 <img width="689" alt="Screenshot 2024-04-19 at 12 42 39" src="https://github.com/SecuritySilverbacks/SAP-AttackSurfaceDiscovery/assets/68017536/61e239cd-692c-4293-baa8-75b9d696bf0a">
 
 
