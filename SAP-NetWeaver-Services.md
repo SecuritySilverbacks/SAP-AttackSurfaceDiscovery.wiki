@@ -326,12 +326,19 @@ Example:
 ```bash
 gobuster dir -u http://192.168.77.2:8000 -w /tools/wordlists/sap_icm_paths.txt -b 400,401,403,404
 ```
+<img width="753" alt="sap-http-discovery_gobuster" src="https://github.com/SecuritySilverbacks/SAP-AttackSurfaceDiscovery/assets/68017536/f549ca6e-ed3c-4e37-8f20-62837ab191a8">
+
+
 Using [ffuf](https://github.com/ffuf/ffuf) tool:
 > Replace the <Target Address/Domain Name> with the IP addresses/Domain name and Port for the ICM service.
 ```bash
 ffuf -u <Target Address/Domain Name and Port>/FUZZ -w /tools/wordlists/sap_icm_paths.txt -mc 200,302
 ```
 > ffuf is an tool which can be used to fuzz endpoints and directories. The `-mc` option can be used to specify multiple status codes to match. This can be useful to exclude common status codes like 400, 401, 403, 404, etc.
+
+Example:
+<img width="689" alt="Screenshot 2024-04-19 at 12 42 39" src="https://github.com/SecuritySilverbacks/SAP-AttackSurfaceDiscovery/assets/68017536/61e239cd-692c-4293-baa8-75b9d696bf0a">
+
 
 ### Login Bruteforce (SAP WebGUI & Fiori Launchpad)
 SAP provides to major ways for User to interact with SAP Applications - SAP Web GUI (Legacy/Old) and SAP Fiori Launchpad (Modern).  Both of them are web-based and can be accessed via HTTP(s) and are therefore oft exposed to the internet.
