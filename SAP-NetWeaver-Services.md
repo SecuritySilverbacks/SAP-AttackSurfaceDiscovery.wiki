@@ -314,6 +314,24 @@ SAP ICM provides a huge amount of different web services and applications.This a
 Therefore it is not easy to specify a simple template to scan for all the different flavours and applications. Within the Nuclei section we have provided some templates for the most common services.
 
 ### Service / Endpoint enumeration
+The SAP ICM provides a lot of different webservices and api endpoints. Some are well protected and some are not. The following tools can be used to enumerate the different services and endpoints to get an overview of the exposed services.
+
+Using [gobuster](https://github.com/OJ/gobuster) tool:
+> Replace the <Target Address/Domain Name> with the IP addresses/Domain name and Port for the ICM service.
+```bash
+gobuster dir -u <Target Address/Domain Name and Port> -w /tools/wordlists/sap_icm_paths.txt
+```
+Example:
+> You can specify a list of negative status codes to exclude from the output with the `-b` option. This can be useful to exclude common status codes like 400, 401, 403, 404, etc.
+```bash
+gobuster dir -u http://192.168.77.2:8000 -w /tools/wordlists/sap_icm_paths.txt -b 400,401,403,404
+```
+Using [ffuf](https://github.com/ffuf/ffuf) tool:
+> Replace the <Target Address/Domain Name> with the IP addresses/Domain name and Port for the ICM service.
+```bash
+ffuf -u <Target Address/Domain Name and Port>/FUZZ -w /tools/wordlists/sap_icm_paths.txt -mc 200,302
+```
+> ffuf is an tool which can be used to fuzz endpoints and directories. The `-mc` option can be used to specify multiple status codes to match. This can be useful to exclude common status codes like 400, 401, 403, 404, etc.
 
 ### Login Bruteforce (SAP WebGUI & Fiori Launchpad)
 SAP provides to major ways for User to interact with SAP Applications - SAP Web GUI (Legacy/Old) and SAP Fiori Launchpad (Modern).  Both of them are web-based and can be accessed via HTTP(s) and are therefore oft exposed to the internet.
