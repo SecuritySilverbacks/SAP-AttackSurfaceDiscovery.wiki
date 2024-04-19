@@ -386,9 +386,6 @@ msf6 auxiliary(sap/sap_web_bruteforce) > run
 [*] Auxiliary module execution completed
 ```
 
-### WebRFC (Websocket RFC / SOAP RFC)
-
-
 ## Additional Information & Tools
 - [CISA Alert regarding ICMAD vulnerability(CVE-2022-22536)](https://www.cisa.gov/news-events/alerts/2022/02/08/critical-vulnerabilities-affecting-sap-applications-employing)
 - [CVE-2022-22536 - ICMAD scanner tool](https://github.com/Onapsis/onapsis_icmad_scanner)
