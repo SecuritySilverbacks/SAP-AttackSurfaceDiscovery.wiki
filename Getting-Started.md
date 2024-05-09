@@ -16,6 +16,26 @@ We have conducted our tests using __Ubuntu 22.04__ and __Windows OS__, were nece
 | Shodan               | https://www.shodan.io/ / `python3 -m pip install shodan` (CLI tool)                                                                                                                         | Shodan is a search engine for Internet-connected devices.                                                                                                                                                                     |
 | Hunter Search Engine | https://hunter.how/                                                                                                                                                                         | Hunter is a search engine for Internet-connected devices. Hunter supports various SAP Protocols and applications aswell as all 65535 Ports.                                                                                   |
 
+# Workflow
+
+```mermaid
+---
+title: Attack Surface Discovery Flow
+---
+flowchart LR
+    A["Portscan (nmap, masscan)"]
+    B["Search engine (Shodan, Hunter)"]
+    C["Discover open ports"]
+    D["Format and merge ports"]
+    E["Identify exposed Service (nuclei)"]
+    F["Check for Misconfigurations/Vulnerabilities (nuclei)"]
+    A --> C
+    B --> C
+    C --> D
+    D --> E
+    E --> F
+```	
+
 # Quickstart
 To provide an fast and easy way to setup all the tools, scripts and environments explained and described in this Project, a "ready to run" Container images is provided. This includes all the tools and scripts already pre installed. In addtion can it be used as a sandbox environment which does not effect the underlaying operating system.
 
