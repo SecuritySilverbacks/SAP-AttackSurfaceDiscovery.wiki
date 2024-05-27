@@ -41,6 +41,10 @@ To provide an fast and easy way to setup all the tools, scripts and environments
 
 This section will provide an overview on how the Container is structured and how to get started with the environment. 
 
+
+https://github.com/SecuritySilverbacks/SAP-AttackSurfaceDiscovery/assets/68017536/34994f56-2514-4ce1-a50a-7cd9c7ba74cb
+
+
 ## About the Container
 The Container uses Alpine Linux as a base Image. On top, tools like nmap, nuclei, etc are already installed. In addtion, the necessary nuclei templates from this repository, additional tools are also included.
 
