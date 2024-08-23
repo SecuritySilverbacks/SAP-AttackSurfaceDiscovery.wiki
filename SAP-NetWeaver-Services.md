@@ -103,11 +103,11 @@ SAP Internet Graphic Server (IGS) provides services to generate web graphics. It
 ## Discovery
 ### Shodan queries
 
-- ``
+- `"Server: SAP Internet Graphics Server"`
 
 ### Hunter.how queries
 
-- ``
+- `web.body="SAP IGS"&&header.server="SAP Internet Graphics Server"`
 
 ### Nmap
 
@@ -138,6 +138,13 @@ nmap -sV -R -p4xx80-4xx99 -Pn <Target Address(es)/Domain Name>
 ```bash
 nmap -sSVC -n -Pn -p<port/portrange> --datadir . <Target Address(es)/Domain Name>
 ```
+
+## Additional Information & Tools
+- [SAP IGS : The 'vulnerable' forgotten component](https://troopers.de/troopers18/agenda/3r38lr/)
+- [CVE-2018-239](https://pentest-tools.com/vulnerabilities-exploits/sap-internet-graphics-server-igs-xml-external-entity-injection_2821)
+
+### Metasploit Framework Modules
+- `auxiliary/admin/sap/sap_igs_xmlchart_xxe`
 
 # SAP Message Server
 
