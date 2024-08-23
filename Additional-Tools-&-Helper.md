@@ -66,6 +66,8 @@ Credits: [Joris van de Vis (@kloris)](https://github.com/kloris)
 > To scan another System, just change the connection information within the RFC destination added previous.
 
 ## ABAP Code
+This code is also avail as document within the [tools](https://github.com/SecuritySilverbacks/SAP-AttackSurfaceDiscovery/tree/master/tools) folder in the Container/Repository.
+
 ```abap
 *&---------------------------------------------------------------------*
 *& Report ZZ_ENUMERATE_REMOTE_FUNCMODS
