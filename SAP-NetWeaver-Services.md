@@ -134,6 +134,8 @@ nmap -sSVC -n -Pn -p<port/portrange> --datadir . <Target Address(es)/Domain Name
 ```bash
 nuclei -t nuclei-sap-templates/sap_internet_graphics_server/sap-igs-detection.yaml -u <Target Address/Domain Name>
 ```
+<img width="696" alt="Screenshot 2024-08-25 at 13 47 51" src="https://github.com/user-attachments/assets/8748d1a4-5ad6-42f4-82d2-71e7808cf563">
+
 
 ## Background
 The SAP Internet Graphics Server (IGS) provides services to generate web graphics. It can run standalone or integrated in an SAP system. When certain patches are missing the IGS can be vulnerable to various attacks yielding for example to arbitrary remote file manipulation or denial of service. In the last years, various vulnerabilities have been identified which can cause critical damage to the SAP system or lead to a full system compromise.
