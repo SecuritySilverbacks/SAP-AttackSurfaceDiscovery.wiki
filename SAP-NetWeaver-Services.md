@@ -91,7 +91,8 @@ nmap -sSVC -n -Pn -p3300-3399,4800-4899 --datadir . <Target Address(es)/Domain N
 ```
 
 # SAP Internet Graphic Server (IGS)
-SAP Internet Graphic Server (IGS) provides services to generate web graphics. It can run standalone or intergrated in an SAP system. When certain patches are missing the IGS can be vulnerable to various [attacks](https://cve.mitre.org/cgi-bin/cvekey.cgi?keyword=SAP+IGS) yielding for example to arbitrary remote file manipulation or denial of service.
+To quote SAP "The Internet Graphics Service (IGS) constitutes the infrastructure to enable the application developers to display graphics in an Internet browser with a minimum of effort. The IGS has been integrated in the different SAP UI technologies from HTML GUI to Web Dynpro ABAP/Java and provides a server architecture where data from an SAP system or another source can be used to generate graphical or non-graphical output."
+When certain patches are missing the IGS can be vulnerable to various [attacks](https://cve.mitre.org/cgi-bin/cvekey.cgi?keyword=SAP+IGS) yielding for example to arbitrary remote file manipulation or denial of service.
 
 ### Used Network Ports
 > xx = Instance Number of the correlating SAP Instance Number
@@ -111,18 +112,6 @@ SAP Internet Graphic Server (IGS) provides services to generate web graphics. It
 
 ### Nmap
 
-- Scan for Internet Graphics Server Multiplexer port
-```bash
-nmap -sV -R -p40000-49900 -Pn <Target Address(es)/Domain Name>
-```
-- Scan for Internet Graphics Server Portwatcher port
-
-> replace `xx` with the corresponding instance number
-
-```bash
-nmap -sV -R -p4xx01-4xx79 -Pn <Target Address(es)/Domain Name>
-```
-
 - Scan for Internet Graphics Server HTTP port
 
 > replace `xx` with the corresponding instance number
@@ -138,6 +127,18 @@ nmap -sV -R -p4xx80-4xx99 -Pn <Target Address(es)/Domain Name>
 ```bash
 nmap -sSVC -n -Pn -p<port/portrange> --datadir . <Target Address(es)/Domain Name>
 ```
+### Nuclei
+
+- HTTP service discovery & identification
+> Replace the <Target Address/Domain Name> with the IP addresses. Alternative, specify a list of Domains/IP Addresses using option -l
+```bash
+nuclei -t nuclei-sap-templates/sap_internet_graphics_server/sap-igs-detection.yaml -u <Target Address/Domain Name>
+```
+
+## Background
+The SAP Internet Graphics Server (IGS) provides services to generate web graphics. It can run standalone or integrated in an SAP system. When certain patches are missing the IGS can be vulnerable to various attacks yielding for example to arbitrary remote file manipulation or denial of service. In the last years, various vulnerabilities have been identified which can cause critical damage to the SAP system or lead to a full system compromise.
+Besides generating web graphics, IGS can be also used for generating compressed archives and much more.
+At Troopers 18, a talk has been given about a more in depth research on the service and the impact of the vulnerabilities. The talk can be found [here](https://troopers.de/troopers18/agenda/3r38lr/).
 
 ## Additional Information & Tools
 - [SAP IGS : The 'vulnerable' forgotten component](https://troopers.de/troopers18/agenda/3r38lr/)
