@@ -6,9 +6,6 @@
     - **[Tools & Environment](Getting-Started#tools--environment-used)**
     - **[Quickstart](Getting-Started#quickstart)**
     - **[Manual Setup](Getting-Started#manual-setup)**
-- **[SAP Databases](SAP-Databases)**
-    - **[SAP HANA](SAP-Databases#sap-hana)**
-    - **[SAP ASE (Sybase ASE)](SAP-Databases#sap-ase-sybase-ase)**
 - **[Additional Tools & Helper](Additional-Tools-&-Helper)**
     - **[nmap2nuclei-targets.py](Additional-Tools-&-Helper#nmap2nuclei-targetspy)**
     - **[SAP RFM enumeration report](Additional-Tools-&-Helper#sap-remote-function-module-rfm-enumeration-report)**
